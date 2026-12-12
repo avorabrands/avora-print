@@ -23,7 +23,7 @@ export default async function OrderPage({ params }: { params: Promise<{ orderNum
     );
   const justPaid = b.order.paymentStatus === "paid" && minutesSince(b.order.paidAt) < 30;
   return (
-    <div className="container" style={{ padding: "32px 0 72px" }}>
+    <div className="container" style={{ paddingTop: 32, paddingBottom: 72 }}>
       {justPaid && <div className="alert alert--success" style={{ marginBottom: 24 }}><strong>Thank you! Payment received.</strong> A confirmation has been sent to {b.order.email}. Our team will review your artwork next.</div>}
       <OrderView b={b} mode={paymentMode()} />
       <p className="small muted" style={{ marginTop: 32 }}>Questions about this order? <a className="link" href={whatsappLink(contact.whatsapp, `Hi Avora, I have a question about order ${b.order.orderNumber}.`)} target="_blank" rel="noopener noreferrer">WhatsApp us</a> or email <a className="link" href={`mailto:${contact.email}`}>{contact.email}</a>.</p>

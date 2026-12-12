@@ -17,7 +17,7 @@ export default async function Receipt({ params }: { params: Promise<{ orderNumbe
   const isInvoice = !!(o.invoiceNumber && tax.gstin);
   const sameState = (o.billingAddress ?? o.shippingAddress).state.toLowerCase() === "karnataka";
   return (
-    <div className="container" style={{ maxWidth: 860, padding: "32px 0 72px" }}>
+    <div className="container" style={{ maxWidth: 860, paddingTop: 32, paddingBottom: 72 }}>
       <div className="row row--between" style={{ marginBottom: 24 }}><h1 className="h2">{isInvoice ? "Tax invoice" : "Payment receipt"}</h1><PrintButton /></div>
       <div className="card card--pad stack">
         <div className="row row--between small" style={{ alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>

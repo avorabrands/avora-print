@@ -45,6 +45,7 @@ export function MobileDrawer({ groups, extra, loggedIn }: { groups: G[]; extra: 
             ),
           )}
           {extra.map((e) => <Link key={e.href} href={e.href} className="drawer__plain" style={{ fontWeight: 500 }}>{e.label}</Link>)}
+          <Link href="/wishlist" className="drawer__plain">Wishlist</Link>
           <Link href={loggedIn ? "/account" : "/login"} className="drawer__plain">{loggedIn ? "My Account" : "Login / Register"}</Link>
         </div>
       </div>

@@ -39,7 +39,7 @@ export async function Header() {
               <UserIcon />
               <span className="lbl">{user ? (isStaff(user.role) ? "Admin" : "Account") : "Login"}</span>
             </Link>
-            <Link href="/wishlist" className="icon-btn">
+            <Link href="/wishlist" className="icon-btn icon-btn--wishlist">
               <HeartIcon />
               <span className="lbl">Wishlist</span>
             </Link>

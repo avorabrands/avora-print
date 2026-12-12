@@ -20,12 +20,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="admin">
       <aside className="admin__side">
-        <Link href="/admin" className="logo" style={{ padding: "4px 12px 16px" }}><span className="logo__word">AVORA <strong>PRINT</strong></span></Link>
+        <Link href="/admin" className="logo admin__logo"><span className="logo__word">AVORA <strong>PRINT</strong></span></Link>
         <AdminNav links={links} />
-        <div style={{ marginTop: "auto", padding: "16px 12px 0", fontSize: 13 }} className="muted">
-          {u.name} · {u.role}<br />
+        <div className="muted admin__user">
+          <span className="admin__who">{u.name} · {u.role}</span><br />
           <Link className="link" href="/" target="_blank">View site</Link>
-          <form action={logout}><button className="link" style={{ marginTop: 6 }}>Log out</button></form>
+          <form action={logout}><button className="link">Log out</button></form>
         </div>
       </aside>
       <main className="admin__main">
