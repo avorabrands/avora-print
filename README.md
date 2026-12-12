@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Avora Print
 
-## Getting Started
+Online printing & customisation store for **Avora Print** (a unit of Avora Brands) — `https://print.avorabrands.in`.
 
-First, run the development server:
+Next.js 16 (App Router) · React 19 · PostgreSQL (Drizzle ORM) · Razorpay · SMTP email · local or Cloudinary file storage.
+
+---
+
+## Quick start (local development)
+
+Requirements: Node.js 20.9+ (22 or 24 recommended).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local      # then fill ADMIN_EMAIL, ADMIN_PASSWORD, SESSION_SECRET
+npm run setup                   # runs migrations + seeds catalogue, pages, FAQs, settings and the admin user
+npm run dev                     # http://localhost:3000  ·  admin at /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `DATABASE_URL`, development uses an embedded PostgreSQL (PGlite) stored in `./.data/pglite`.
+**Stop `npm run dev` before running `db:migrate` / `db:seed`** — the embedded database allows one process at a time.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `ALLOW_DEV_PAYMENTS=true` in `.env.local` to get a clearly-labelled "Simulate successful payment" button at checkout while Razorpay keys are absent. It is ignored when `NODE_ENV=production`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Scripts
 
-## Learn More
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / server |
+| `npm run db:generate` | Create a SQL migration after editing `src/lib/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations in `./drizzle` |
+| `npm run db:seed` | Upsert categories, products, solution pages, FAQs, policy pages, settings, admin user. Existing rows are kept unless `SEED_OVERWRITE=true`. |
+| `npm run setup` | migrate + seed |
+| `npm run typecheck` / `npm run lint` | Static checks |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment (production)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app needs a **Node.js server** (not static hosting), a **PostgreSQL database** and, for local file storage, a **persistent disk**.
 
-## Deploy on Vercel
+1. **Database** — create a PostgreSQL 15+ database (Supabase, Neon, Hostinger VPS, AWS RDS…). Set `DATABASE_URL` and `DATABASE_SSL=true` for managed providers.
+2. **Environment** — set every variable from `.env.example` in your host's settings (`NEXT_PUBLIC_SITE_URL=https://print.avorabrands.in`, a long random `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, Razorpay, SMTP, storage).
+3. **Build & initialise**
+   ```bash
+   npm ci
+   npm run build
+   npm run setup        # first deploy only (safe to re-run; it doesn't overwrite edited data)
+   npm start            # serves on PORT (default 3000)
+   ```
+   Run `npm run db:migrate` on every later deploy that includes new migrations.
+4. **Domain** — point `print.avorabrands.in` (CNAME/A record) at the server or platform, and enable HTTPS.
+5. **Razorpay webhook** — Dashboard → Webhooks → add `https://print.avorabrands.in/api/webhooks/razorpay` with events `payment.captured`, `payment.failed`, `order.paid`; copy the secret into `RAZORPAY_WEBHOOK_SECRET`.
+6. **Uploads** — with `STORAGE_DRIVER=local`, `UPLOAD_DIR` must be on a disk that survives redeploys (VPS / Docker volume). On serverless platforms use `STORAGE_DRIVER=cloudinary` (verify the integration with a test upload before launch).
+7. **After launch** — log in at `/admin`, review prices (Products), delivery fees and GSTIN (Settings), policies (Website content → Pages), then tick "I have reviewed product prices…" in Settings.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Hosting notes: a Hostinger VPS / any Node host works with `npm start` behind a reverse proxy (Nginx/Caddy) and PM2/systemd. On Vercel, use an external Postgres and Cloudinary storage.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## How payments work
+
+* Server recalculates every price from the database at checkout; the browser only sends selections.
+* Orders get a unique number (`AVP-YYMMDD-XXXXXX`) and an idempotency key, so double-clicks never create duplicates.
+* With Razorpay keys: a Razorpay order is created server-side → Checkout opens → `/api/payments/razorpay/verify` checks the HMAC signature **and** re-fetches the payment from Razorpay before marking the order paid. The webhook confirms payments even if the customer closes the browser. Both paths are idempotent.
+* Without keys in production: orders are saved as **Awaiting payment** and the team is emailed to send a payment link; staff can record the payment (with reference) in the admin after confirming it in Razorpay/bank.
+* Card details never touch this server.
+
+## Roles
+
+`admin` (everything) · `manager` (all but staff) · `designer` (orders, artwork/proofs, enquiries) · `support` (orders, enquiries, customers). Customers sign up from `/register`.
+
+## Project structure
+
+```
+src/app/(site)/        public storefront, account, cart, checkout, order pages
+src/app/admin/         admin panel (role-protected)
+src/app/actions/       server actions (cart, checkout, forms, auth, admin/*)
+src/app/api/           uploads, private files, public media, search, Razorpay verify + webhook, CSV export
+src/lib/               db, auth, pricing engine, cart, orders, mail, storage, settings
+src/data/              seed catalogue, templates, solution pages, FAQs, policies
+drizzle/               SQL migrations
+public/images/         Avora brand imagery (copied from /images)
+```

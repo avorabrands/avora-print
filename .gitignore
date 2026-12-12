@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/.data
+/uploads
+!.env.example
+
+# original image folder (copied into public/images)
+/images/
