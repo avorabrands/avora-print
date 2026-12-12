@@ -59,16 +59,16 @@ export async function Header() {
                     {g.label}
                   </Link>
                   {g.label === "All Products" ? (
-                    <div className="mega" role="region" aria-label="All product categories">
+                    <div className="mega mega--all" role="region" aria-label="All product categories">
                       <div className="container mega__inner" style={{ gridTemplateColumns: "1fr" }}>
                         <div className="mega__cols mega__cols--groups">
                           {tree.map((t) => (
                             <div key={t.id} className="mega__group">
                               <h4><Link href={`/categories/${t.slug}`}>{t.name}</Link></h4>
-                              {t.children.slice(0, 7).map((c) => (
+                              {t.children.slice(0, 4).map((c) => (
                                 <Link key={c.id} href={`/categories/${c.slug}`}>{c.name}</Link>
                               ))}
-                              {t.children.length > 7 && <Link href={`/categories/${t.slug}`} className="link">+ {t.children.length - 7} more</Link>}
+                              {t.children.length > 4 && <Link href={`/categories/${t.slug}`} className="link mega__more">View all {t.children.length} →</Link>}
                             </div>
                           ))}
                         </div>

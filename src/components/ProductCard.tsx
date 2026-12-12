@@ -21,7 +21,7 @@ export function ProductCard({ p, saved, priority }: { p: PC; saved?: boolean; pr
         <p className="p-card__desc">{p.shortDescription}</p>
         <div className="p-card__foot">
           {p.from ? (
-            <span className="price-from">From<strong>{inr(p.from.unit, { decimals: p.from.unit < 10 })}<span className="xs muted" style={{ fontWeight: 500 }}> /{p.quantity.unitLabel?.replace(/s$/, "") ?? "pc"}</span></strong></span>
+            <span className="price-from">From<strong>{inr(p.from.unit, { decimals: p.from.unit < 10 || !Number.isInteger(p.from.unit) })}<span className="xs muted price-from__unit"> /{p.quantity.unitLabel?.replace(/s$/, "") ?? "pc"}</span></strong></span>
           ) : (
             <span className="price-from">Pricing<strong style={{ fontSize: 15 }}>Get a quote</strong></span>
           )}
