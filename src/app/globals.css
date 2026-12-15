@@ -228,7 +228,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); letter-spacin
 .p-card__img { aspect-ratio: 1/1; background: var(--bg-2); overflow: hidden; position: relative; }
 .p-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
 .p-card:hover .p-card__img img { transform: scale(1.04); }
-.p-card__tags { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+.p-card__tags { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; pointer-events: none; }
 .p-card__body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .p-card__cat { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
 .p-card__name { font-size: 16px; font-weight: 700; font-family: var(--font-head); line-height: 1.3; }

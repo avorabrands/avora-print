@@ -25,7 +25,8 @@ export function ProductCard({ p, saved, priority }: { p: PC; saved?: boolean; pr
           ) : (
             <span className="price-from">Pricing<strong style={{ fontSize: 15 }}>Get a quote</strong></span>
           )}
-          <span className="btn btn--outline btn--sm p-card__cta" aria-hidden="true">View Details</span>
+          {/* A real link: it sits above the card-wide link, so a plain label here swallowed the click. Hidden from keyboard/screen readers because the product name already links there. */}
+          <Link href={`/products/${p.slug}`} className="btn btn--outline btn--sm p-card__cta" tabIndex={-1} aria-hidden="true">View Details</Link>
         </div>
       </div>
     </article>
