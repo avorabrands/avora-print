@@ -8,6 +8,7 @@ import { CartIcon, HeartIcon, UserIcon } from "./icons";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { SearchBox } from "./SearchBox";
 import { MobileDrawer } from "./MobileDrawer";
+import { MegaMenuCloser } from "./MegaMenuCloser";
 
 export function Logo() {
   return (
@@ -22,6 +23,7 @@ export async function Header() {
   return (
     <>
       <AnnouncementBar messages={settings.announcements} />
+      <MegaMenuCloser />
       <header className="header">
         <div className="container header__bar">
           <MobileDrawer

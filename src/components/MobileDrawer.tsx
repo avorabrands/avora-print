@@ -24,7 +24,7 @@ export function MobileDrawer({ groups, extra, loggedIn }: { groups: G[]; extra: 
         <MenuIcon />
       </button>
       <div className="drawer-backdrop" data-open={open} onClick={() => setOpen(false)} />
-      <div className="drawer" data-open={open} role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
+      <div className="drawer" data-open={open} role="dialog" aria-modal="true" aria-label="Menu" inert={!open} onClick={(e) => { if ((e.target as Element).closest("a")) setOpen(false); }}>
         <div className="drawer__head">
           <strong>Menu</strong>
           <button className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}><CloseIcon /></button>

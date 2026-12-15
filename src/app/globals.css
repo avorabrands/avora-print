@@ -173,6 +173,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); letter-spacin
 /* Open only after a short hover, so moving the mouse across the nav doesn't flash a menu over the page.
    Keep the panel within the screen and scroll inside it if a short window can't fit it. */
 .nav__item:hover > .mega { transition-delay: 0.12s; }
+/* Closed right after a link inside was clicked (see MegaMenuCloser), even while still hovered. */
+.nav__item[data-closed="true"] > .mega { opacity: 0; visibility: hidden; transform: translateY(-4px); transition-delay: 0s; }
+.nav__item[data-closed="true"] > .nav__link { color: var(--ink-2); border-color: transparent; }
 .mega { max-height: calc(100vh - 140px); overflow-y: auto; overscroll-behavior: contain; }
 .mega--all .mega__inner { padding: 18px 24px 16px; gap: 14px; }
 .mega--all .mega__cols--groups { gap: 16px 24px; }
