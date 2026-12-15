@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { requireStaff, can } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { AdminNav } from "@/components/admin/AdminNav";
@@ -20,7 +21,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="admin">
       <aside className="admin__side">
-        <Link href="/admin" className="logo admin__logo"><span className="logo__word">AVORA <strong>PRINT</strong></span></Link>
+        <Link href="/admin" className="logo admin__logo" aria-label="Avora Prints admin home"><Image src="/images/logo-avora-prints.webp" alt="Avora Prints" width={2000} height={401} sizes="180px" priority /></Link>
         <AdminNav links={links} />
         <div className="muted admin__user">
           <span className="admin__who">{u.name} · {u.role}</span><br />

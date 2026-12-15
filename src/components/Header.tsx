@@ -12,8 +12,7 @@ import { MobileDrawer } from "./MobileDrawer";
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label="Avora Print home">
-      <Image src="/images/logo-mark.webp" alt="" width={52} height={30} priority />
-      <span className="logo__word">AVORA <span>PRINT</span></span>
+      <Image src="/images/logo-avora-prints.webp" alt="Avora Prints" width={2000} height={401} sizes="220px" priority />
     </Link>
   );
 }

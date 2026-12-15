@@ -53,8 +53,19 @@ const lamination: ProductOption = {
   ],
 };
 
+/**
+ * Quick-pick quantities must satisfy the product's own min/step rule, otherwise the product
+ * page opens on a quantity the cart rejects and "Add to Cart" starts disabled.
+ * Drops invalid picks and always offers the minimum.
+ */
+export function quantityRule(min: number, step: number, presets: number[] | undefined, unitLabel: string): QuantityConfig {
+  const ok = (n: number) => Number.isInteger(n) && n >= min && (step <= 1 || (n - min) % step === 0);
+  const picks = [...new Set([min, ...(presets ?? []).filter(ok)])].sort((a, b) => a - b);
+  return { min, step, presets: picks, unitLabel };
+}
+
 export const templates = {
-  businessCard: (): Template => ({
+  businessCard: (opts?: { roundedOnly?: boolean }): Template => ({
     options: [
       {
         key: "paper",
@@ -76,8 +87,9 @@ export const templates = {
         label: "Corners",
         type: "radio",
         required: true,
+        // The rounded-corner product only makes sense with rounded corners.
         choices: [
-          { value: "square", label: "Square" },
+          ...(opts?.roundedOnly ? [] : [{ value: "square", label: "Square" }]),
           { value: "rounded", label: "Rounded", unitDelta: 0.3 },
         ],
       },
@@ -151,7 +163,8 @@ export const templates = {
       },
       sides,
     ],
-    quantity: { min: opts.minQty ?? 100, step: 50, presets: [100, 250, 500, 1000, 2500], unitLabel: opts.label ?? "sheets" },
+    // Priced from 50, sold in steps of 50: a smaller minimum would make 100/250/500… invalid steps.
+    quantity: quantityRule(Math.max(50, Math.ceil((opts.minQty ?? 100) / 50) * 50), 50, [100, 250, 500, 1000, 2500], opts.label ?? "sheets"),
     pricing: {
       tiers: [
         { min: 50, unitPrice: opts.base },
@@ -305,7 +318,7 @@ export const templates = {
         : []),
       { key: "branding", label: "Branding method", type: "radio" as const, required: true, choices: (opts.print ?? [["print", "Full-colour print"], ["engrave", "Laser engraving", 20]]).map(([value, label, unitDelta]) => ({ value, label, unitDelta })) },
     ],
-    quantity: { min: opts.min ?? 10, step: 1, presets: opts.presets ?? [10, 25, 50, 100, 250], unitLabel: opts.label ?? "pieces" },
+    quantity: quantityRule(opts.min ?? 10, 1, opts.presets ?? [10, 25, 50, 100, 250], opts.label ?? "pieces"),
     pricing: { tiers: [{ min: 1, unitPrice: opts.base }, { min: 25, unitPrice: +(opts.base * 0.9).toFixed(0) }, { min: 50, unitPrice: +(opts.base * 0.84).toFixed(0) }, { min: 100, unitPrice: +(opts.base * 0.78).toFixed(0) }] },
     priceMode: "configured",
     specs: opts.material ? [{ label: "Material", value: opts.material }] : [],
@@ -323,7 +336,7 @@ export const templates = {
         { value: "gloss", label: "Gloss" },
       ] },
     ],
-    quantity: { min: opts.min ?? 1, step: 1, presets: [1, 2, 5, 10, 25], unitLabel: opts.label ?? "pieces" },
+    quantity: quantityRule(opts.min ?? 1, 1, [1, 2, 5, 10, 25], opts.label ?? "pieces"),
     pricing: { tiers: [{ min: 1, unitPrice: opts.base }, { min: 5, unitPrice: +(opts.base * 0.92).toFixed(0) }, { min: 10, unitPrice: +(opts.base * 0.85).toFixed(0) }, { min: 25, unitPrice: +(opts.base * 0.78).toFixed(0) }] },
     priceMode: "configured",
     specs: [{ label: "Material", value: opts.material }, { label: "Image needed", value: "High-resolution photo (min. 2000 px on the long side)" }],
@@ -337,7 +350,7 @@ export const templates = {
   /** Custom-built items: we capture specs and send a quotation. */
   quote: (opts: { fields: ProductOption[]; min: number; presets?: number[]; label?: string; specs?: Spec[]; material?: string; printing?: string; finishes?: string; filters?: ProductFilters }): Template => ({
     options: opts.fields,
-    quantity: { min: opts.min, step: 1, presets: opts.presets, unitLabel: opts.label ?? "pieces" },
+    quantity: quantityRule(opts.min, 1, opts.presets, opts.label ?? "pieces"),
     pricing: null,
     priceMode: "quote",
     specs: opts.specs ?? [],

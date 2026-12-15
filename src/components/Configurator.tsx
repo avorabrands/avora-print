@@ -3,7 +3,7 @@ import { useActionState, useEffect, useMemo, useState, useTransition } from "rea
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { ProductOption, PricingConfig, QuantityConfig } from "@/lib/db/schema";
-import { calculatePrice, defaultSelections, tierUnitPrice } from "@/lib/pricing";
+import { calculatePrice, defaultSelections, tierUnitPrice, validateQuantity } from "@/lib/pricing";
 import { inr, SITE_URL } from "@/lib/format";
 import { addToCart } from "@/app/actions/cart";
 import { submitProductQuote } from "@/app/actions/forms";
@@ -28,8 +28,10 @@ type Props = {
 export function Configurator({ product: p, shipping, uploads, whatsapp, saved, edit, user }: Props) {
   const router = useRouter();
   const [sel, setSel] = useState<Record<string, string>>(edit?.options ?? defaultSelections(p.options));
-  const [qty, setQty] = useState<number>(edit?.quantity ?? p.quantity.presets?.[0] ?? p.quantity.min);
-  const [qtyText, setQtyText] = useState(String(edit?.quantity ?? p.quantity.presets?.[0] ?? p.quantity.min));
+  // Only offer quick-pick quantities the pricing rules accept, so the page never opens on an invalid quantity.
+  const presets = useMemo(() => (p.quantity.presets ?? []).filter((n) => validateQuantity(p.quantity, n) === null), [p.quantity]);
+  const [qty, setQty] = useState<number>(edit?.quantity ?? presets[0] ?? p.quantity.min);
+  const [qtyText, setQtyText] = useState(String(edit?.quantity ?? presets[0] ?? p.quantity.min));
   const [files, setFiles] = useState<Uploaded[]>(edit?.artwork ?? []);
   const [mode, setMode] = useState<"upload" | "later" | "design-service">((edit?.artworkMode as "upload") ?? "upload");
   const [notes, setNotes] = useState(edit?.notes ?? "");
@@ -129,9 +131,9 @@ export function Configurator({ product: p, shipping, uploads, whatsapp, saved, e
             <input id="qty" inputMode="numeric" value={qtyText} onChange={(e) => { setQtyText(e.target.value.replace(/\D/g, "")); const n = Number(e.target.value); if (n) setQty(n); }} onBlur={() => setQuantity(Number(qtyText) || p.quantity.min)} aria-describedby="qty-hint" />
             <button type="button" aria-label="Increase quantity" onClick={() => setQuantity(qty + step)}>+</button>
           </div>
-          {p.quantity.presets && (
+          {presets.length > 0 && (
             <div className="radios">
-              {p.quantity.presets.map((n) => (
+              {presets.map((n) => (
                 <label key={n} className="radio-pill"><input type="radio" name="qty-preset" checked={qty === n} onChange={() => setQuantity(n)} /><span>{n}</span></label>
               ))}
             </div>

@@ -1,4 +1,5 @@
 "use server";
+import { validateQuantity } from "@/lib/pricing";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { and, eq, inArray, ne } from "drizzle-orm";
@@ -37,7 +38,9 @@ export async function saveProduct(id: number | null, _: FormState, fd: FormData)
   if (priceMode === "configured" && !tiers.length) return { error: "Add at least one price tier, or switch the product to quotation mode.", fieldErrors: { tiers: "Required for online pricing." } };
   const min = n(fd, "qtyMin") ?? 1;
   if (min < 1) return { error: "Minimum quantity must be at least 1." };
-  const quantity = { min, max: n(fd, "qtyMax") ?? undefined, step: n(fd, "qtyStep") ?? undefined, presets: list(s(fd, "qtyPresets")).map(Number).filter((x) => x >= min), unitLabel: s(fd, "unitLabel") || undefined };
+  const qtyBase = { min, max: n(fd, "qtyMax") ?? undefined, step: n(fd, "qtyStep") ?? undefined, unitLabel: s(fd, "unitLabel") || undefined };
+  // Keep only quick-pick quantities that pass the product's own min/max/step rule.
+  const quantity = { ...qtyBase, presets: list(s(fd, "qtyPresets")).map(Number).filter((x) => validateQuantity(qtyBase, x) === null) };
   const specs = lines(s(fd, "specs")).map((l) => { const i = l.indexOf(":"); return i > 0 ? { label: l.slice(0, i).trim(), value: l.slice(i + 1).trim() } : null; }).filter(Boolean) as { label: string; value: string }[];
   const images = lines(s(fd, "images")).map((l) => { const [url, ...alt] = l.split("|"); return { url: url.trim(), alt: alt.join("|").trim() || name }; }).filter((i) => i.url.startsWith("/") || i.url.startsWith("https://"));
   if (!images.length) return { error: "Add at least one product image.", fieldErrors: { images: "Required." } };

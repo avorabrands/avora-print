@@ -77,9 +77,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
     ...(p.printingTechnology ? [{ label: "Printing technology", value: p.printingTechnology }] : []),
     ...(p.finishes ? [{ label: "Available finishes", value: p.finishes }] : []),
     ...(p.productionTime ? [{ label: "Estimated production time", value: p.productionTime }] : []),
-    { label: "Minimum order", value: `${p.quantity.min} ${p.quantity.unitLabel ?? "pieces"}` },
+    { label: "Minimum order", value: `${p.quantity.min} ${p.quantity.min === 1 ? (p.quantity.unitLabel ?? "pieces").replace(/s$/, "") : (p.quantity.unitLabel ?? "pieces")}` },
     { label: "GST", value: `${Number(p.gstRate)}%` },
-  ];
+  ].filter((row, i, all) => all.findIndex((r) => r.label === row.label) === i); // a spec like "Material" can come from both specs and its own field
 
   return (
     <div className="container">
@@ -97,7 +97,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
           {reviews.length > 0 && <p className="small"><span className="stars">{"★".repeat(Math.round(avg))}</span> {avg.toFixed(1)} · {reviews.length} review{reviews.length > 1 ? "s" : ""}</p>}
           <p className="muted">{p.shortDescription}</p>
           <div className="pdp__price">
-            {from ? (<><span className="muted small">Starting from</span><strong>{inr(from.unit, { decimals: from.unit < 10 })}</strong><span className="muted small">per {p.quantity.unitLabel?.replace(/s$/, "") ?? "piece"} + GST · {from.qty} min.</span></>) : (<><strong style={{ fontSize: 22 }}>Price on quotation</strong><span className="muted small">Based on your size, material and quantity</span></>)}
+            {from ? (<><span className="muted small">Starting from</span><strong>{inr(from.unit, { decimals: from.unit < 10 })}</strong><span className="muted small">per {p.quantity.unitLabel?.replace(/s$/, "") ?? "piece"} + GST · min. order {from.qty}</span></>) : (<><strong style={{ fontSize: 22 }}>Price on quotation</strong><span className="muted small">Based on your size, material and quantity</span></>)}
           </div>
           {edit && editData && <p className="alert alert--info small">You&apos;re editing an item in your cart. Changes replace the existing item.</p>}
           <Configurator
