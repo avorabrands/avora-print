@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { enquiries, enquiryNotes } from "@/lib/db/schema";
 import { logActivity, s, staff } from "@/lib/admin";
 import { ENQUIRY_STATUSES, inr } from "@/lib/format";
-import { sendMail } from "@/lib/mail";
+import { canSendEmail, sendMail } from "@/lib/mail";
 import { getSettings, whatsappLink } from "@/lib/settings";
 import type { FormState } from "@/components/FormBits";
 
@@ -46,8 +46,8 @@ export async function sendQuote(id: number, _: FormState, fd: FormData): Promise
       `Reply to this email or WhatsApp us at ${contact.phone} to confirm.`,
     ], { label: "Chat on WhatsApp", href: whatsappLink(contact.whatsapp, `Hi Avora, about quotation ${e.reference}`) });
   }
-  await db.insert(enquiryNotes).values({ enquiryId: id, authorId: u.id, note: `Quotation ${inr(amount, { decimals: true })} ${fd.get("email") === "on" ? "emailed to customer" : "recorded"}.` });
+  await db.insert(enquiryNotes).values({ enquiryId: id, authorId: u.id, note: `Quotation ${inr(amount, { decimals: true })} ${fd.get("email") === "on" && canSendEmail() ? "emailed to customer" : "recorded"}.` });
   await logActivity(u, "sent quotation", "enquiry", id);
   revalidatePath(`/admin/enquiries/${id}`);
-  return { ok: true, message: fd.get("email") === "on" ? "Quotation saved and emailed." : "Quotation saved." };
+  return { ok: true, message: fd.get("email") !== "on" ? "Quotation saved." : canSendEmail() ? "Quotation saved and emailed." : "Quotation saved. Email isn't set up, so send it to the customer on WhatsApp or phone." };
 }

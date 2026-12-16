@@ -624,3 +624,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); letter-spacin
 }
 /* Admin forms laid out in threes stack on phones */
 @media (max-width: 600px) { .admin__main .grid--3 { grid-template-columns: 1fr; } }
+
+/* "Continue with Google" on login and sign-up */
+.google-auth { display: grid; gap: 14px; margin-bottom: 14px; }
+.google-auth__btn { gap: 10px; }
+.google-auth__or { display: flex; align-items: center; gap: 12px; margin: 0; }
+.google-auth__or::before, .google-auth__or::after { content: ""; flex: 1; height: 1px; background: var(--line, #EAEAEA); }

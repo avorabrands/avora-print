@@ -92,6 +92,8 @@ export const users = pgTable(
     company: text("company"),
     gstin: text("gstin"),
     passwordHash: text("password_hash").notNull(),
+    /** Google account id ("sub") for "Continue with Google". Null for email-only accounts. */
+    googleSub: text("google_sub"),
     /** customer | admin | manager | designer | support */
     role: text("role").notNull().default("customer"),
     isActive: boolean("is_active").notNull().default(true),
@@ -101,7 +103,7 @@ export const users = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
   },
-  (t) => [uniqueIndex("users_email_idx").on(t.email)],
+  (t) => [uniqueIndex("users_email_idx").on(t.email), uniqueIndex("users_google_sub_idx").on(t.googleSub)],
 );
 
 export const sessions = pgTable(

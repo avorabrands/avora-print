@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     if (event.event === "payment.captured" || event.event === "order.paid") {
       await markOrderPaid(o.id, { provider: "razorpay", providerOrderId: pay.order_id, providerPaymentId: pay.id, amount: pay.amount / 100, method: pay.method, raw: pay });
     } else if (event.event === "payment.failed" && o.paymentStatus !== "paid") {
-      await db.insert(orderEvents).values({ orderId: o.id, note: `Payment attempt failed${pay.error_description ? `: ${pay.error_description}` : ""}.`, isPublic: false });
+      await db.insert(orderEvents).values({ orderId: o.id, note: `Payment attempt failed${pay.error_description ? `: ${pay.error_description.replace(/\.+$/, "")}` : ""}.`, isPublic: false });
     }
   } catch (e) {
     console.error("[razorpay webhook]", e);

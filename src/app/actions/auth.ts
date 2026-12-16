@@ -9,7 +9,7 @@ import { hashPassword, verifyPassword, randomToken, sha256 } from "@/lib/passwor
 import { createSession, destroySession, getCurrentUser, isStaff } from "@/lib/auth";
 import { mergeGuestCart } from "@/lib/cart";
 import { clientIp, looksLikeSpam, rateLimit } from "@/lib/security";
-import { sendMail } from "@/lib/mail";
+import { canSendEmail, sendMail } from "@/lib/mail";
 import { SITE_URL } from "@/lib/format";
 import type { FormState } from "@/components/FormBits";
 
@@ -74,6 +74,7 @@ export async function logout() {
 export async function forgotPassword(_: FormState, fd: FormData): Promise<FormState> {
   const email = String(fd.get("email") ?? "").trim().toLowerCase();
   if (await limited("forgot", 5)) return { error: "Too many requests. Please try again later." };
+  if (!canSendEmail()) return { error: "Password reset by email isn't available yet. Please message us on WhatsApp from your registered phone number and we'll help you get back in.", data: { email } };
   const done: FormState = { ok: true, message: "If an account exists for that email, we've sent a reset link. It expires in 1 hour." };
   if (!/^\S+@\S+\.\S+$/.test(email)) return { error: "Enter a valid email.", data: { email } };
   const [u] = await db.select().from(users).where(eq(users.email, email));

@@ -7,6 +7,9 @@ import { SITE_URL } from "./format";
  * SMTP_USER, SMTP_PASS, MAIL_FROM and NOTIFY_EMAIL. Without SMTP settings, emails are
  * logged to the server console so flows still complete in development.
  */
+/** True when emails actually reach people: SMTP is configured, or this is local development (emails go to the console). */
+export const canSendEmail = () => !!process.env.SMTP_HOST || process.env.NODE_ENV !== "production";
+
 let transporter: ReturnType<typeof nodemailer.createTransport> | null = null;
 
 function getTransport() {

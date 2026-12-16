@@ -29,6 +29,13 @@
       "when": 1797057436067,
       "tag": "0003_enable_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797402777082,
+      "tag": "0004_google_login",
+      "breakpoints": true
     }
   ]
 }

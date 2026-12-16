@@ -10,7 +10,7 @@ export default async function TrackOrder({ searchParams }: { searchParams: Promi
     <div className="container" style={{ maxWidth: 560, padding: "48px 16px 80px" }}>
       <p className="eyebrow">Order tracking</p>
       <h1 className="h2">Track your order</h1>
-      <p className="muted" style={{ margin: "8px 0 24px" }}>Enter the order number from your confirmation email along with the email address or phone number used at checkout.</p>
+      <p className="muted" style={{ margin: "8px 0 24px" }}>Enter your order number (it starts with AVP-) along with the email address or phone number used at checkout.</p>
       <div className="card card--pad"><TrackForm order={order} /></div>
       <p className="small muted" style={{ marginTop: 16 }}>Have an account? <Link className="link" href="/account/orders">See all your orders</Link>.</p>
     </div>

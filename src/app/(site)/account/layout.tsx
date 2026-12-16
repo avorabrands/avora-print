@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { logout } from "@/app/actions/auth";
 import { AccountNav } from "@/components/AccountNav";
 
 export const dynamic = "force-dynamic";
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
-  const u = await requireUser("/account");
+  // Each account page calls requireUser with its own path, so login sends people back to the page they asked for.
+  const u = await getCurrentUser();
+  if (!u) return <>{children}</>;
   return (
     <div className="container">
       <div className="shell">
