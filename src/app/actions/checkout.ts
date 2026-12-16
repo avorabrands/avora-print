@@ -63,6 +63,7 @@ export async function placeOrder(payload: CheckoutPayload): Promise<PlaceOrderRe
     return { ok: false, error: "Please check the highlighted details.", fieldErrors: fe };
   }
   const user = await getCurrentUser();
+  if (!user) return { ok: false, error: "Please log in or create an account to place your order." };
   const mode = paymentMode();
   try {
     const { order } = await createOrderFromCart({ ...p.data, userId: user?.id ?? null, paymentMethod: mode, address: p.data.address, billing: p.data.billing });

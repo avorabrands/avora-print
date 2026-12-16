@@ -4,6 +4,7 @@ import { AdminForm } from "@/components/admin/AdminBits";
 import { saveContact, saveShipping, saveTax } from "@/app/actions/admin/settings";
 import { razorpayEnabled } from "@/lib/razorpay";
 import { paymentMode } from "@/lib/payment-mode";
+import { storageDriver } from "@/lib/storage";
 
 export const metadata = { title: "Settings" };
 
@@ -27,7 +28,7 @@ export default async function Settings() {
           <Env k="SMTP_HOST (email)" ok={!!process.env.SMTP_HOST} />
           <Env k="NOTIFY_EMAIL (team alerts)" ok={!!process.env.NOTIFY_EMAIL} />
           <Env k="GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Continue with Google)" ok={!!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)} />
-          <li>File storage: <strong>{process.env.STORAGE_DRIVER ?? "local"}</strong>{(process.env.STORAGE_DRIVER ?? "local") === "local" && <span className="muted"> — make sure UPLOAD_DIR is on a persistent disk.</span>}</li>
+          <li>File storage: <strong>{storageDriver() === "blob" ? "Vercel Blob (private)" : storageDriver()}</strong>{storageDriver() === "local" && <span className="muted"> — make sure UPLOAD_DIR is on a persistent disk.</span>}</li>
         </ul>
       </section>
       <div className="grid grid--2" style={{ alignItems: "start" }}>

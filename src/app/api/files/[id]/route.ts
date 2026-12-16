@@ -5,7 +5,7 @@ import { files, orderItems, orders, proofs } from "@/lib/db/schema";
 import { canViewOrder } from "@/lib/order-access";
 import { getCurrentUser, isStaff } from "@/lib/auth";
 import { getGuestToken } from "@/lib/cart";
-import { readFile } from "@/lib/storage";
+import { openFile } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -28,13 +28,13 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
     }
   }
   if (!allowed) return new NextResponse("Not found", { status: 404 });
-  const buf = await readFile(f.storageKey);
-  if (!buf) return new NextResponse("File unavailable", { status: 410 });
+  const file = await openFile(f.storageKey);
+  if (!file) return new NextResponse("File unavailable", { status: 410 });
   const inline = ["image/png", "image/jpeg", "image/webp", "application/pdf"].includes(f.mimeType);
-  return new NextResponse(new Uint8Array(buf), {
+  return new NextResponse(file.stream, {
     headers: {
       "Content-Type": f.mimeType,
-      "Content-Length": String(buf.length),
+      "Content-Length": String(file.size),
       "Content-Disposition": `${inline ? "inline" : "attachment"}; filename="${encodeURIComponent(f.originalName)}"`,
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",

@@ -38,7 +38,7 @@ export async function GET() {
     NEXT_PUBLIC_SITE_URL: has("NEXT_PUBLIC_SITE_URL"),
     RAZORPAY: has("RAZORPAY_KEY_ID") && has("RAZORPAY_KEY_SECRET"),
     SMTP: has("SMTP_HOST"),
-    STORAGE_DRIVER: process.env.STORAGE_DRIVER || "local",
+    STORAGE_DRIVER: process.env.STORAGE_DRIVER || (has("BLOB_READ_WRITE_TOKEN") || has("BLOB_STORE_ID") ? "blob" : "local"),
   };
 
   let database: Record<string, unknown>;

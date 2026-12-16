@@ -34,7 +34,7 @@ export function RegisterForm({ next }: { next?: string }) {
       <label className="checkbox small"><input type="checkbox" name="marketing" /> Email me about new products and offers</label>
       <SubmitButton className="btn btn--primary btn--lg btn--block" pendingText="Creating account…">Create account</SubmitButton>
       <p className="small muted center">By creating an account you agree to our <Link className="link" href="/terms">Terms</Link> and <Link className="link" href="/privacy-policy">Privacy Policy</Link>.</p>
-      <p className="small center">Already have an account? <Link className="link" href="/login">Log in</Link></p>
+      <p className="small center">Already have an account? <Link className="link" href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`}>Log in</Link></p>
     </form>
   );
 }

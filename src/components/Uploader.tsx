@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { upload as blobUpload } from "@vercel/blob/client";
 import { FileIcon, TrashIcon, UploadIcon } from "./icons";
 
 export type Uploaded = { id: string; name: string; size: number };
@@ -23,22 +24,45 @@ export function Uploader({
     if (!allowed.includes(ext)) return fail(`.${ext} isn't supported. Use ${allowed.join(", ").toUpperCase()}.`);
     if (file.size > maxSizeMb * 1048576) return fail(`File is larger than ${maxSizeMb} MB.`);
     setPending((p) => [...p, { key, name: file.name, progress: 0 }]);
+    const done = (f: Uploaded) => { setPending((p) => p.filter((x) => x.key !== key)); onChange([...current.current, f]); };
+    const progress = (n: number) => setPending((p) => p.map((x) => (x.key === key ? { ...x, progress: n } : x)));
+    // Customer uploads go straight to private file storage when the site has it (no server size limit).
+    if (endpoint === "/api/upload") {
+      fetch("/api/upload/blob", { cache: "no-store" }).then((r) => r.json()).then(async (mode: { blob?: boolean; prefix?: string }) => {
+        if (!mode.blob) return viaServer();
+        if (!mode.prefix) return fail("Upload failed. Please refresh the page and try again.");
+        try {
+          const b = await blobUpload(`${mode.prefix}${crypto.randomUUID()}.${ext}`, file, {
+            access: "private", handleUploadUrl: "/api/upload/blob", clientPayload: JSON.stringify({ purpose }),
+            multipart: file.size > 8 * 1048576, onUploadProgress: (e) => progress(Math.min(99, Math.round(e.percentage))),
+          });
+          const res = await fetch("/api/upload/blob/finalize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pathname: b.pathname, name: file.name, purpose }) });
+          const body = (await res.json().catch(() => ({}))) as { file?: Uploaded; error?: string };
+          if (res.ok && body.file) done(body.file); else fail(body.error ?? "Upload failed. Please try again.");
+        } catch (e) {
+          const msg = e instanceof Error ? e.message.replace(/^Vercel Blob: /, "") : "";
+          fail(/too many|supported|larger|size/i.test(msg) ? msg : "Upload failed. Please check your connection and try again.");
+        }
+      }).catch(() => fail("Network error — check your connection and retry."));
+      return;
+    }
+    viaServer();
+    function viaServer() {
     const xhr = new XMLHttpRequest();
     const fd = new FormData();
     fd.append("file", file);
     fd.append("purpose", purpose);
-    xhr.upload.onprogress = (e) => e.lengthComputable && setPending((p) => p.map((x) => (x.key === key ? { ...x, progress: Math.round((e.loaded / e.total) * 100) } : x)));
+    xhr.upload.onprogress = (e) => e.lengthComputable && progress(Math.round((e.loaded / e.total) * 100));
     xhr.onload = () => {
       let body: { file?: Uploaded; error?: string } = {};
       try { body = JSON.parse(xhr.responseText); } catch {}
-      if (xhr.status >= 200 && xhr.status < 300 && body.file) {
-        setPending((p) => p.filter((x) => x.key !== key));
-        onChange([...current.current, body.file]);
-      } else fail(body.error ?? "Upload failed. Please try again.");
+      if (xhr.status >= 200 && xhr.status < 300 && body.file) done(body.file);
+      else fail(body.error ?? "Upload failed. Please try again.");
     };
     xhr.onerror = () => fail("Network error — check your connection and retry.");
     xhr.open("POST", endpoint);
     xhr.send(fd);
+    }
   };
 
   const handle = (list: FileList | null) => {

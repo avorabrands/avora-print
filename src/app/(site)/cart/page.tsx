@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getCartView } from "@/lib/cart";
+import { getCurrentUser } from "@/lib/auth";
 import { inr } from "@/lib/format";
 import { CartArtwork, CartLineControls, CouponBox, Totals } from "@/components/CartClient";
 import { CartIcon, ShieldIcon } from "@/components/icons";
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default async function CartPage() {
   const { lines, totals } = await getCartView();
+  const user = await getCurrentUser();
   if (!lines.length)
     return (
       <div className="container">
@@ -60,7 +62,8 @@ export default async function CartPage() {
           <Totals t={totals}>
             {blocked && <div className="alert alert--warn small" style={{ marginTop: 12 }}>Fix the highlighted items before checking out.</div>}
             {blocked ? <button className="btn btn--primary btn--block btn--lg" disabled style={{ marginTop: 16 }}>Proceed to checkout</button>
-              : <Link className="btn btn--primary btn--block btn--lg" href="/checkout" style={{ marginTop: 16 }}>Proceed to checkout</Link>}
+              : <Link className="btn btn--primary btn--block btn--lg" href={user ? "/checkout" : "/login?next=/checkout&reason=checkout"} style={{ marginTop: 16 }}>{user ? "Proceed to checkout" : "Log in to checkout"}</Link>}
+            {!blocked && !user && <p className="small muted center" style={{ marginTop: 8 }}>New here? You can create an account in a minute. Your cart and uploaded artwork are kept.</p>}
           </Totals>
           <p className="small muted row" style={{ gap: 8 }}><ShieldIcon size={18} /> Payments are processed securely by Razorpay. We never see or store your card details.</p>
           <p className="small muted">Delivery fee shown for the default method; you can change it at checkout.</p>

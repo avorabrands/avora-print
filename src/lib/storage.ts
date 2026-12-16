@@ -2,15 +2,20 @@ import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { del as blobDel, get as blobGet, put as blobPut } from "@vercel/blob";
 
 /**
  * Private file storage for artwork, references and proofs.
- * STORAGE_DRIVER=local (default) stores files under UPLOAD_DIR (default ./uploads), outside /public.
+ * STORAGE_DRIVER=blob (default when a Vercel Blob store is connected) keeps files in a private Vercel Blob store;
+ *   customers upload straight from the browser (see /api/upload/blob), so large print files skip the 4.5 MB function limit.
+ * STORAGE_DRIVER=local (default otherwise) stores files under UPLOAD_DIR (default ./uploads), outside /public.
  * STORAGE_DRIVER=cloudinary uploads as authenticated raw assets (CLOUDINARY_* env vars).
  * Files are only ever served through /api/files/[id], which checks ownership.
  */
 
-const driver = process.env.STORAGE_DRIVER ?? "local";
+const blobConfigured = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+export const storageDriver = () => process.env.STORAGE_DRIVER ?? (blobConfigured() ? "blob" : "local");
+export const usesBlob = () => storageDriver() === "blob";
 const uploadDir = path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR ?? "uploads");
 
 export const ALLOWED_EXT: Record<string, string[]> = {
@@ -53,7 +58,12 @@ export function sniffMatches(ext: string, buf: Buffer): boolean {
 
 export async function putFile(buf: Buffer, ext: string): Promise<string> {
   const key = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${ext}`;
-  if (driver === "cloudinary") return cloudinaryUpload(buf, key);
+  if (storageDriver() === "blob") {
+    const pathname = `uploads/staff/${key}`;
+    await blobPut(pathname, buf, { access: "private", addRandomSuffix: false, contentType: ALLOWED_EXT[ext]?.[0] });
+    return `blob:${pathname}`;
+  }
+  if (storageDriver() === "cloudinary") return cloudinaryUpload(buf, key);
   const full = path.join(/*turbopackIgnore: true*/ uploadDir, key);
   await fs.mkdir(path.dirname(full), { recursive: true });
   await fs.writeFile(full, buf);
@@ -61,6 +71,10 @@ export async function putFile(buf: Buffer, ext: string): Promise<string> {
 }
 
 export async function readFile(storageKey: string): Promise<Buffer | null> {
+  if (storageKey.startsWith("blob:")) {
+    const r = await blobGet(storageKey.slice(5), { access: "private" }).catch(() => null);
+    return r?.statusCode === 200 ? Buffer.from(await new Response(r.stream).arrayBuffer()) : null;
+  }
   if (storageKey.startsWith("local:")) {
     const full = path.join(/*turbopackIgnore: true*/ uploadDir, storageKey.slice(6));
     if (!full.startsWith(uploadDir)) return null;
@@ -74,7 +88,27 @@ export async function readFile(storageKey: string): Promise<Buffer | null> {
   return null;
 }
 
+/** Streams a stored file (large print files stay under the function response limit). */
+export async function openFile(storageKey: string): Promise<{ stream: ReadableStream<Uint8Array>; size: number } | null> {
+  if (storageKey.startsWith("blob:")) {
+    const r = await blobGet(storageKey.slice(5), { access: "private" }).catch(() => null);
+    return r?.statusCode === 200 ? { stream: r.stream, size: r.blob.size } : null;
+  }
+  const buf = await readFile(storageKey);
+  return buf ? { stream: new Response(new Uint8Array(buf)).body!, size: buf.length } : null;
+}
+
+/** First bytes of a Blob upload, to check its real file type. */
+export async function blobHead(pathname: string, bytes = 2048): Promise<{ head: Buffer; size: number } | null> {
+  const r = await blobGet(pathname, { access: "private", useCache: false, headers: { Range: `bytes=0-${bytes - 1}` } }).catch(() => null);
+  if (!r || r.statusCode !== 200) return null;
+  const head = Buffer.from(await new Response(r.stream).arrayBuffer()).subarray(0, bytes);
+  const total = Number(r.headers.get("content-range")?.split("/")[1] ?? r.blob.size);
+  return { head, size: total };
+}
+
 export async function deleteFile(storageKey: string) {
+  if (storageKey.startsWith("blob:")) return void (await blobDel(storageKey.slice(5)).catch(() => {}));
   if (storageKey.startsWith("local:")) await fs.rm(path.join(/*turbopackIgnore: true*/ uploadDir, storageKey.slice(6)), { force: true });
 }
 
