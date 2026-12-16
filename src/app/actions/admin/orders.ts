@@ -18,7 +18,7 @@ export async function updateOrderStatus(orderId: string, _: FormState, fd: FormD
   await addOrderEvent(orderId, status, note || null, notify, u.id);
   await logActivity(u, `set status to ${status}`, "order", orderId);
   revalidatePath(`/admin/orders/${orderId}`);
-  return { ok: true, message: notify ? "Status updated and customer notified." : "Status updated (internal)." };
+  return { ok: true, message: !notify ? "Status updated (internal)." : canSendEmail() ? "Status updated and customer notified." : "Status updated. The customer sees it on their order page (email isn't set up)." };
 }
 
 export async function addOrderNote(orderId: string, _: FormState, fd: FormData): Promise<FormState> {

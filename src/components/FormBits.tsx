@@ -16,8 +16,9 @@ export function SpamGuard() {
   );
 }
 
-export function SubmitButton({ children, pendingText = "Please wait…", className = "btn btn--primary", disabled }: { children: React.ReactNode; pendingText?: string; className?: string; disabled?: boolean }) {
-  const { pending } = useFormStatus();
+export function SubmitButton({ children, pendingText = "Please wait…", className = "btn btn--primary", disabled, pending: pendingProp }: { children: React.ReactNode; pendingText?: string; className?: string; disabled?: boolean; pending?: boolean }) {
+  const status = useFormStatus();
+  const pending = pendingProp ?? status.pending;
   return (
     <button className={className} disabled={pending || disabled} aria-busy={pending}>
       {pending ? (<><span className="spinner" aria-hidden /> {pendingText}</>) : children}

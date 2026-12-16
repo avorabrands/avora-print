@@ -1,17 +1,27 @@
 "use client";
-import { useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import { FormAlert, SubmitButton, type FormState } from "../FormBits";
 
 /** Generic admin form wrapper around a server action returning FormState. */
 export function AdminForm({ action, children, submit = "Save", className = "form", resetOnSuccess = false }: { action: (s: FormState, fd: FormData) => Promise<FormState>; children: React.ReactNode; submit?: string; className?: string; resetOnSuccess?: boolean }) {
-  const [state, act] = useActionState(action, null as FormState);
+  const [state, act, pending] = useActionState(action, null as FormState);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => { if (state?.ok && resetOnSuccess) ref.current?.reset(); }, [state, resetOnSuccess]);
+  // Submitted by hand rather than via <form action>: React resets an action form after it runs, which put
+  // pre-filled fields (order status, tracking, settings) back to their old values and made saves look lost.
   return (
-    <form ref={ref} action={act} className={className}>
+    <form
+      ref={ref}
+      className={className}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
+        startTransition(() => act(fd));
+      }}
+    >
       <FormAlert state={state} />
       {children}
-      <div><SubmitButton pendingText="Saving…">{submit}</SubmitButton></div>
+      <div><SubmitButton pendingText="Saving…" pending={pending}>{submit}</SubmitButton></div>
     </form>
   );
 }

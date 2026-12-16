@@ -26,6 +26,7 @@ export default async function Settings() {
           <Env k="DATABASE_URL" ok={!!process.env.DATABASE_URL} />
           <Env k="SMTP_HOST (email)" ok={!!process.env.SMTP_HOST} />
           <Env k="NOTIFY_EMAIL (team alerts)" ok={!!process.env.NOTIFY_EMAIL} />
+          <Env k="GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Continue with Google)" ok={!!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)} />
           <li>File storage: <strong>{process.env.STORAGE_DRIVER ?? "local"}</strong>{(process.env.STORAGE_DRIVER ?? "local") === "local" && <span className="muted"> — make sure UPLOAD_DIR is on a persistent disk.</span>}</li>
         </ul>
       </section>

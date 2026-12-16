@@ -27,9 +27,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {denied && <div className="alert alert--error">You don&apos;t have permission to open that section.</div>}
       <div className="admin__head"><h1>Dashboard</h1><div className="row" style={{ gap: 8 }}><Link className="btn btn--outline btn--sm" href="/admin/products/new">New product</Link><Link className="btn btn--primary btn--sm" href="/admin/orders">View orders</Link></div></div>
       <div className="grid grid--4">
-        <div className="stat"><div className="stat__label">Revenue · last 30 days</div><div className="stat__value">{inr(rev30.v)}</div><div className="xs muted">{rev30.n} paid orders</div></div>
-        <div className="stat"><div className="stat__label">Revenue · today</div><div className="stat__value">{inr(revToday.v)}</div><div className="xs muted">{revToday.n} paid orders</div></div>
-        <div className="stat"><div className="stat__label">Open orders</div><div className="stat__value">{openOrders.n}</div><div className="xs muted">{artwork.n} items need artwork action · {pendingProofs.n} proofs awaiting customer</div></div>
+        <div className="stat"><div className="stat__label">Revenue · last 30 days</div><div className="stat__value">{inr(rev30.v)}</div><div className="xs muted">{rev30.n} paid {rev30.n === 1 ? "order" : "orders"}</div></div>
+        <div className="stat"><div className="stat__label">Revenue · today</div><div className="stat__value">{inr(revToday.v)}</div><div className="xs muted">{revToday.n} paid {revToday.n === 1 ? "order" : "orders"}</div></div>
+        <div className="stat"><div className="stat__label">Open orders</div><div className="stat__value">{openOrders.n}</div><div className="xs muted">{artwork.n} {artwork.n === 1 ? "item needs" : "items need"} artwork action · {pendingProofs.n} {pendingProofs.n === 1 ? "proof" : "proofs"} awaiting customer</div></div>
         <div className="stat"><div className="stat__label">New enquiries</div><div className="stat__value">{newEnq.n}</div><div className="xs muted"><Link className="link" href="/admin/enquiries?status=new">Review now</Link></div></div>
       </div>
       <div className="grid grid--2" style={{ alignItems: "start" }}>

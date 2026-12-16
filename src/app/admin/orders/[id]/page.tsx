@@ -10,6 +10,7 @@ import { AdminForm } from "@/components/admin/AdminBits";
 import { ProofSender } from "@/components/admin/ProofSender";
 import { addOrderNote, recordOfflinePayment, setArtworkStatus, updateOrderStatus, updateTracking } from "@/app/actions/admin/orders";
 import { dateFmt, inr, ORDER_STATUSES } from "@/lib/format";
+import { canSendEmail } from "@/lib/mail";
 
 export const metadata = { title: "Order" };
 
@@ -30,7 +31,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
           <AdminForm action={updateOrderStatus.bind(null, o.id)} submit="Update status">
             <div className="field"><label htmlFor="status">Status</label><select id="status" name="status" defaultValue={o.status}>{ORDER_STATUSES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</select></div>
             <div className="field"><label htmlFor="snote">Note (optional)</label><textarea id="snote" name="note" className="textarea" style={{ minHeight: 70 }} /></div>
-            <label className="checkbox small"><input type="checkbox" name="public" defaultChecked /> Show on customer timeline &amp; email them</label>
+            <label className="checkbox small"><input type="checkbox" name="public" defaultChecked /> Show on customer timeline{canSendEmail() ? <> &amp; email them</> : null}</label>
           </AdminForm>
         </section>
         <section className="card card--pad">
