@@ -5,6 +5,7 @@ import { requireStaff } from "@/lib/auth";
 import { AdminForm } from "@/components/admin/AdminBits";
 import { saveStaff, toggleUserActive } from "@/app/actions/admin/settings";
 import { dateFmt } from "@/lib/format";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export const metadata = { title: "Staff & roles" };
 
@@ -32,7 +33,7 @@ export default async function Staff() {
         <p className="small muted">Enter an existing user&apos;s email to change their role (choose &ldquo;customer&rdquo; to remove admin access). For a new person, also enter name and a temporary password.</p>
         <AdminForm action={saveStaff} submit="Save" resetOnSuccess>
           <div className="form-row"><div className="field"><label>Email</label><input name="email" type="email" className="input" required /></div><div className="field"><label>Role</label><select name="role" defaultValue="support"><option>admin</option><option>manager</option><option>designer</option><option>support</option><option>customer</option></select></div></div>
-          <div className="form-row"><div className="field"><label>Name (new staff)</label><input name="name" className="input" /></div><div className="field"><label>Temporary password (new staff)</label><input name="password" type="password" className="input" autoComplete="new-password" /></div></div>
+          <div className="form-row"><div className="field"><label>Name (new staff)</label><input name="name" className="input" /></div><div className="field"><label>Temporary password (new staff)</label><PasswordInput name="password" className="input" autoComplete="new-password" /></div></div>
         </AdminForm>
       </section>
     </div>

@@ -4,6 +4,7 @@ import { changePassword, updateProfile } from "@/app/actions/auth";
 import { deleteAddress, saveAddress, setDefaultAddress } from "@/app/actions/account";
 import { INDIAN_STATES } from "@/data/states";
 import { FieldError, FormAlert, SubmitButton, type FormState } from "./FormBits";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export function ProfileForms({ user }: { user: { name: string; email: string; phone: string; company: string; gstin: string; marketing: boolean } }) {
   const [s, act] = useActionState(updateProfile, null as FormState);
@@ -24,8 +25,8 @@ export function ProfileForms({ user }: { user: { name: string; email: string; ph
       <form action={actP} className="form card card--pad">
         <h2 className="h4">Change password</h2>
         <FormAlert state={p} />
-        <div className="field"><label htmlFor="current">Current password</label><input id="current" name="current" type="password" className="input" autoComplete="current-password" /><FieldError state={p} name="current" /></div>
-        <div className="field"><label htmlFor="password">New password</label><input id="password" name="password" type="password" className="input" autoComplete="new-password" /><FieldError state={p} name="password" /></div>
+        <div className="field"><label htmlFor="current">Current password</label><PasswordInput id="current" name="current" className="input" autoComplete="current-password" /><FieldError state={p} name="current" /></div>
+        <div className="field"><label htmlFor="password">New password</label><PasswordInput id="password" name="password" className="input" autoComplete="new-password" /><FieldError state={p} name="password" /></div>
         <SubmitButton pendingText="Updating…">Update password</SubmitButton>
       </form>
     </div>
