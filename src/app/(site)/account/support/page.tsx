@@ -17,7 +17,7 @@ export default async function Support() {
       {rows.length === 0 ? <div className="card card--pad muted">You haven&apos;t sent any requests yet.</div> : (
         <div className="table-wrap"><table className="table">
           <thead><tr><th>Reference</th><th>Type</th><th>Subject</th><th>Status</th><th>Date</th></tr></thead>
-          <tbody>{rows.map((e) => <tr key={e.id}><td>{e.reference}</td><td>{ENQUIRY_TYPES[e.type] ?? e.type}</td><td>{e.productInterest ?? e.category ?? "—"}</td><td><span className="tag tag--soft">{e.status}</span></td><td>{dateFmt(e.createdAt)}</td></tr>)}</tbody>
+          <tbody>{rows.map((e) => <tr key={e.id}><td>{e.reference}</td><td>{ENQUIRY_TYPES[e.type] ?? e.type}</td><td>{e.productInterest ?? e.category ?? "-"}</td><td><span className="tag tag--soft">{e.status}</span></td><td>{dateFmt(e.createdAt)}</td></tr>)}</tbody>
         </table></div>
       )}
     </div>

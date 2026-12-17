@@ -110,9 +110,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
             user={user ? { name: user.name, email: user.email, phone: user.phone } : null}
           />
           <ul className="check-list small" style={{ marginTop: 28 }}>
-            <li><span><strong>Artwork checked by our team</strong> before printing — proof shared when changes are needed.</span></li>
+            <li><span><strong>Artwork checked by our team</strong> before printing. Proof shared when changes are needed.</span></li>
             <li><span><strong>Secure payments</strong> via Razorpay: UPI, cards, net banking.</span></li>
-            <li><span><strong>GST invoice</strong> available — add your GSTIN at checkout.</span></li>
+            <li><span><strong>GST invoice</strong> available. Add your GSTIN at checkout.</span></li>
           </ul>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
           <div className="card card--pad" id="artwork-guide-box">
             <h2 id="artwork-guide" className="h4 row"><PaletteIcon size={20} /> Artwork requirements</h2>
             <ul className="check-list small">
-              <li>Accepted files: {settings.uploads.allowed.map((a) => a.toUpperCase()).join(", ")} — max {settings.uploads.maxSizeMb} MB each.</li>
+              <li>Accepted files: {settings.uploads.allowed.map((a) => a.toUpperCase()).join(", ")}. Max {settings.uploads.maxSizeMb} MB each.</li>
               <li>Print-ready PDF preferred, in CMYK, with 3 mm bleed on all sides.</li>
               <li>Images at 300 DPI at final size; keep text 3 mm inside the trim.</li>
               <li>Convert fonts to outlines, or embed them in your PDF.</li>

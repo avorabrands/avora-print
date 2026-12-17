@@ -46,7 +46,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           {activity.length === 0 ? <p className="muted small">No staff activity yet.</p> : <ul className="small stack" style={{ listStyle: "none", gap: 6 }}>{activity.map((a) => <li key={a.id}><strong>{a.actorName}</strong> {a.action} <span className="muted">{a.entity}{a.entityId ? ` #${a.entityId}` : ""} · {dateFmt(a.createdAt, true)}</span></li>)}</ul>}
         </section>
         {lowStock.length > 0 && (
-          <section className="card card--pad"><h2 className="h4" style={{ marginBottom: 12 }}>Low stock</h2><ul className="small" style={{ listStyle: "none" }}>{lowStock.map((p) => <li key={p.id}><Link className="link" href={`/admin/products/${p.id}`}>{p.name}</Link> — {p.stock} left</li>)}</ul></section>
+          <section className="card card--pad"><h2 className="h4" style={{ marginBottom: 12 }}>Low stock</h2><ul className="small" style={{ listStyle: "none" }}>{lowStock.map((p) => <li key={p.id}><Link className="link" href={`/admin/products/${p.id}`}>{p.name}</Link>: {p.stock} left</li>)}</ul></section>
         )}
       </div>
     </div>

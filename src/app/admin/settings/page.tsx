@@ -21,14 +21,14 @@ export default async function Settings() {
         <h2 className="h4">Integrations status</h2>
         <p className="small muted">Secrets are configured as server environment variables, never in this panel.</p>
         <ul className="small stack" style={{ listStyle: "none", gap: 6, marginTop: 10 }}>
-          <li>Payment mode: <strong>{paymentMode()}</strong> {paymentMode() === "payment-link" && <span className="muted">— orders are placed as &ldquo;awaiting payment&rdquo; until Razorpay keys are added.</span>}</li>
+          <li>Payment mode: <strong>{paymentMode()}</strong> {paymentMode() === "payment-link" && <span className="muted">(orders are placed as &ldquo;awaiting payment&rdquo; until Razorpay keys are added)</span>}</li>
           <Env k="RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET" ok={razorpayEnabled()} />
           <Env k="RAZORPAY_WEBHOOK_SECRET" ok={!!process.env.RAZORPAY_WEBHOOK_SECRET} />
           <Env k="DATABASE_URL" ok={!!process.env.DATABASE_URL} />
           <Env k="SMTP_HOST (email)" ok={!!process.env.SMTP_HOST} />
           <Env k="NOTIFY_EMAIL (team alerts)" ok={!!process.env.NOTIFY_EMAIL} />
           <Env k="GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Continue with Google)" ok={!!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)} />
-          <li>File storage: <strong>{storageDriver() === "blob" ? "Vercel Blob (private)" : storageDriver()}</strong>{storageDriver() === "local" && <span className="muted"> — make sure UPLOAD_DIR is on a persistent disk.</span>}</li>
+          <li>File storage: <strong>{storageDriver() === "blob" ? "Vercel Blob (private)" : storageDriver()}</strong>{storageDriver() === "local" && <span className="muted">. Make sure UPLOAD_DIR is on a persistent disk.</span>}</li>
         </ul>
       </section>
       <div className="grid grid--2" style={{ alignItems: "start" }}>

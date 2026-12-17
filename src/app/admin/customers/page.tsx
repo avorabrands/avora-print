@@ -22,7 +22,7 @@ export default async function Customers({ searchParams }: { searchParams: Promis
       <div className="table-wrap"><table className="table">
         <thead><tr><th>Name</th><th>Contact</th><th>Company</th><th>Orders</th><th>Paid total</th><th>Joined</th></tr></thead>
         <tbody>{rows.length === 0 ? <tr><td colSpan={6} className="muted">No customers yet.</td></tr> : rows.map(({ u, orders: n, spent }) => (
-          <tr key={u.id}><td><Link className="link" href={`/admin/customers/${u.id}`}>{u.name}</Link>{!u.isActive && <span className="tag tag--danger" style={{ marginLeft: 6 }}>disabled</span>}</td><td className="small">{u.email}<div className="xs muted">{u.phone}</div></td><td className="small">{u.company ?? "—"}</td><td>{n}</td><td>{inr(spent)}</td><td className="small">{dateFmt(u.createdAt)}</td></tr>
+          <tr key={u.id}><td><Link className="link" href={`/admin/customers/${u.id}`}>{u.name}</Link>{!u.isActive && <span className="tag tag--danger" style={{ marginLeft: 6 }}>disabled</span>}</td><td className="small">{u.email}<div className="xs muted">{u.phone}</div></td><td className="small">{u.company ?? "-"}</td><td>{n}</td><td>{inr(spent)}</td><td className="small">{dateFmt(u.createdAt)}</td></tr>
         ))}</tbody>
       </table></div>
     </>

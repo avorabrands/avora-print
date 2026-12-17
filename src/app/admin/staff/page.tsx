@@ -18,15 +18,15 @@ export default async function Staff() {
       <div className="card card--pad small">
         <strong>Roles</strong>
         <ul style={{ marginTop: 6 }}>
-          <li><strong>admin</strong> — everything, including staff and settings</li>
-          <li><strong>manager</strong> — products, orders, enquiries, customers, promotions, content, reports, settings</li>
-          <li><strong>designer</strong> — orders, artwork &amp; proofs, enquiries</li>
-          <li><strong>support</strong> — orders, enquiries, customers</li>
+          <li><strong>admin</strong>: everything, including staff and settings</li>
+          <li><strong>manager</strong>: products, orders, enquiries, customers, promotions, content, reports, settings</li>
+          <li><strong>designer</strong>: orders, artwork &amp; proofs, enquiries</li>
+          <li><strong>support</strong>: orders, enquiries, customers</li>
         </ul>
       </div>
       <div className="table-wrap"><table className="table">
         <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th></th></tr></thead>
-        <tbody>{rows.map((u) => <tr key={u.id}><td>{u.name}{!u.isActive && <span className="tag tag--danger" style={{ marginLeft: 6 }}>disabled</span>}</td><td>{u.email}</td><td>{u.role}</td><td className="small">{u.lastLoginAt ? dateFmt(u.lastLoginAt, true) : "—"}</td><td>{u.id !== me.id && <form action={toggleUserActive.bind(null, u.id)}><button className="btn btn--ghost btn--sm">{u.isActive ? "Disable" : "Enable"}</button></form>}</td></tr>)}</tbody>
+        <tbody>{rows.map((u) => <tr key={u.id}><td>{u.name}{!u.isActive && <span className="tag tag--danger" style={{ marginLeft: 6 }}>disabled</span>}</td><td>{u.email}</td><td>{u.role}</td><td className="small">{u.lastLoginAt ? dateFmt(u.lastLoginAt, true) : "-"}</td><td>{u.id !== me.id && <form action={toggleUserActive.bind(null, u.id)}><button className="btn btn--ghost btn--sm">{u.isActive ? "Disable" : "Enable"}</button></form>}</td></tr>)}</tbody>
       </table></div>
       <section className="card card--pad" style={{ maxWidth: 640 }}>
         <h2 className="h4">Add staff or change a role</h2>

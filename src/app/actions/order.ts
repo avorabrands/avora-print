@@ -32,7 +32,7 @@ export async function attachOrderArtwork(orderId: string, itemId: number, fileId
   const merged = Array.from(new Set([...it.artworkFileIds, ...ids]));
   await db.update(orderItems).set({ artworkFileIds: merged, artworkMode: "upload", artworkStatus: merged.length ? "in-review" : it.artworkStatus }).where(eq(orderItems.id, it.id));
   await db.insert(orderEvents).values({ orderId: o.id, note: `Customer uploaded ${ids.length} artwork file(s) for ${it.productName}.`, isPublic: false });
-  await notifyTeam(`Artwork uploaded — ${o.orderNumber}`, [`${it.productName}: ${ids.length} file(s)`], `${SITE_URL}/admin/orders/${o.id}`);
+  await notifyTeam(`Artwork uploaded: ${o.orderNumber}`, [`${it.productName}: ${ids.length} file(s)`], `${SITE_URL}/admin/orders/${o.id}`);
   revalidatePath(`/order/${o.orderNumber}`);
   return { ok: true };
 }
@@ -52,7 +52,7 @@ export async function respondToProof(proofId: number, approve: boolean, comment:
     await db.update(orders).set({ status: "artwork-approved", updatedAt: new Date() }).where(eq(orders.id, o.id));
     await db.insert(orderEvents).values({ orderId: o.id, status: "artwork-approved", note: "All artwork approved by customer.", isPublic: true });
   }
-  await notifyTeam(`Proof ${approve ? "approved" : "changes requested"} — ${o.orderNumber}`, [p.item.productName, comment], `${SITE_URL}/admin/orders/${o.id}`);
+  await notifyTeam(`Proof ${approve ? "approved" : "changes requested"}: ${o.orderNumber}`, [p.item.productName, comment], `${SITE_URL}/admin/orders/${o.id}`);
   revalidatePath(`/order/${o.orderNumber}`);
   return { ok: true };
 }

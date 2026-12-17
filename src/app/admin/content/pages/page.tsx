@@ -15,7 +15,7 @@ export default async function Pages() {
   return (
     <div className="stack">
       <div className="admin__head"><div><Link className="link small" href="/admin/content">← Content</Link><h1>Pages &amp; policies</h1></div></div>
-      <p className="small muted">Formatting: <code>## Heading</code>, <code>- list item</code>, <code>**bold**</code>, <code>[link](/path)</code>. Policies were drafted as starting points — have them reviewed before launch.</p>
+      <p className="small muted">Formatting: <code>## Heading</code>, <code>- list item</code>, <code>**bold**</code>, <code>[link](/path)</code>. Policies were drafted as starting points. Have them reviewed before launch.</p>
       {rows.map((p) => (
         <details key={p.slug} className="card card--pad">
           <summary style={{ cursor: "pointer" }}><strong>{p.title}</strong> <span className="small muted">/{p.slug} · updated {dateFmt(p.updatedAt)}</span> <Link className="link small" href={`/${p.slug}`} target="_blank">view</Link></summary>

@@ -17,9 +17,8 @@ export default async function Solutions() {
     <div className="container">
       <Breadcrumbs items={[{ name: "Business Solutions", href: "/business-solutions" }]} />
       <div className="section-head" style={{ marginTop: 16 }}>
-        <span className="eyebrow">Business solutions</span>
-        <h1 className="h1" style={{ fontSize: "clamp(30px,4vw,46px)" }}>Everything Your Business Needs, Under One Roof.</h1>
-        <p className="lead">Pick your industry to see the products businesses like yours order most — and how we help.</p>
+        <h1 className="h1" style={{ fontSize: "clamp(30px,4vw,46px)" }}>Printing for your type of business</h1>
+        <p className="lead">Pick your industry to see the products that usually suit it.</p>
       </div>
       <div className="grid grid--3" style={{ paddingBottom: 72 }}>
         {list.map((s) => (

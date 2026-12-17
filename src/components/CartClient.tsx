@@ -67,7 +67,7 @@ export function CouponBox({ applied, error }: { applied: { code: string; descrip
   if (applied)
     return (
       <div className="row row--between small" style={{ padding: "10px 12px", background: "var(--accent-soft)", borderRadius: 10 }}>
-        <span><strong>{applied.code}</strong> applied{applied.description ? ` — ${applied.description}` : ""}</span>
+        <span><strong>{applied.code}</strong> applied{applied.description ? `: ${applied.description}` : ""}</span>
         <button type="button" className="link" disabled={pending} onClick={() => start(async () => { await removeCoupon(); router.refresh(); })}>Remove</button>
       </div>
     );

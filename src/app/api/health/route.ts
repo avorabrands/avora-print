@@ -4,7 +4,7 @@ import { Client } from "pg";
 export const dynamic = "force-dynamic";
 
 // Reports which settings the server can see and whether the database answers.
-// Only yes/no flags, the database host and port, and an error category are returned —
+// Only yes/no flags, the database host and port, and an error category are returned:
 // never secret values, user names or passwords.
 
 const has = (k: string) => Boolean(process.env[k]?.trim());

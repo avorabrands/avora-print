@@ -74,10 +74,10 @@ export const templates = {
         required: true,
         help: "Heavier GSM feels thicker and more premium in hand.",
         choices: [
-          { value: "300-art", label: "Standard — 300 GSM art card" },
-          { value: "350-art", label: "Premium — 350 GSM art card", unitDelta: 0.4 },
-          { value: "400-matte", label: "Luxe — 400 GSM matte board", unitDelta: 1.1 },
-          { value: "textured", label: "Textured — 300 GSM linen", unitDelta: 1.4 },
+          { value: "300-art", label: "Standard (300 GSM art card)" },
+          { value: "350-art", label: "Premium (350 GSM art card)", unitDelta: 0.4 },
+          { value: "400-matte", label: "Luxe (400 GSM matte board)", unitDelta: 1.1 },
+          { value: "textured", label: "Textured (300 GSM linen)", unitDelta: 1.4 },
         ],
       },
       lamination,
@@ -363,9 +363,9 @@ export const templates = {
 
 export const boxFields: ProductOption[] = [
   { key: "dimensions", label: "Dimensions (L × W × H)", type: "select", required: true, help: "Pick the closest size; exact dimensions can be confirmed with our team.", choices: [
-    { value: "small", label: "Small — up to 15 × 10 × 5 cm" },
-    { value: "medium", label: "Medium — up to 25 × 20 × 10 cm" },
-    { value: "large", label: "Large — up to 40 × 30 × 15 cm" },
+    { value: "small", label: "Small (up to 15 × 10 × 5 cm)" },
+    { value: "medium", label: "Medium (up to 25 × 20 × 10 cm)" },
+    { value: "large", label: "Large (up to 40 × 30 × 15 cm)" },
     { value: "custom", label: "Custom size (share in notes)" },
   ] },
   { key: "material", label: "Material", type: "select", required: true, choices: [

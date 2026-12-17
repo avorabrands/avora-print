@@ -25,7 +25,7 @@ export function ProductForm({ p, cats, also }: { p: Product | null; cats: Cat[];
           <div className="field"><label htmlFor="name">Name</label><input id="name" name="name" className="input" defaultValue={p?.name} required /><FieldError state={s} name="name" /></div>
           <div className="field"><label htmlFor="slug">URL slug</label><input id="slug" name="slug" className="input" defaultValue={p?.slug} placeholder="auto from name" /><FieldError state={s} name="slug" /></div>
           <div className="form-row">
-            <div className="field"><label htmlFor="categoryId">Primary category</label><select id="categoryId" name="categoryId" defaultValue={p?.categoryId ?? ""} required><option value="" disabled>Choose</option>{catOptions.map((c) => <option key={c.id} value={c.id}>{c.parentId ? "— " : ""}{c.name}</option>)}</select></div>
+            <div className="field"><label htmlFor="categoryId">Primary category</label><select id="categoryId" name="categoryId" defaultValue={p?.categoryId ?? ""} required><option value="" disabled>Choose</option>{catOptions.map((c) => <option key={c.id} value={c.id}>{c.parentId ? "↳ " : ""}{c.name}</option>)}</select></div>
             <div className="field"><label htmlFor="status">Status</label><select id="status" name="status" defaultValue={p?.status ?? "draft"}><option value="active">Active (visible)</option><option value="draft">Draft (hidden)</option><option value="archived">Archived</option></select></div>
           </div>
           <details><summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>Also show in other categories</summary>
@@ -67,7 +67,7 @@ export function ProductForm({ p, cats, also }: { p: Product | null; cats: Cat[];
           <label><input type="radio" name="priceMode" value="quote" checked={mode === "quote"} onChange={() => setMode("quote")} /> Quotation only</label>
         </div>
         <div className="grid grid--3">
-          <div className="field"><label htmlFor="tiers">Price tiers — one per line: <code>min qty = unit price (₹, before GST)</code></label><textarea id="tiers" name="tiers" className="textarea" defaultValue={(p?.pricing?.tiers ?? []).map((t) => `${t.min} = ${t.unitPrice}`).join("\n")} placeholder={"100 = 2.50\n500 = 1.90\n1000 = 1.50"} /><FieldError state={s} name="tiers" /></div>
+          <div className="field"><label htmlFor="tiers">Price tiers, one per line: <code>min qty = unit price (₹, before GST)</code></label><textarea id="tiers" name="tiers" className="textarea" defaultValue={(p?.pricing?.tiers ?? []).map((t) => `${t.min} = ${t.unitPrice}`).join("\n")} placeholder={"100 = 2.50\n500 = 1.90\n1000 = 1.50"} /><FieldError state={s} name="tiers" /></div>
           <div className="stack">
             <div className="field"><label htmlFor="setupFee">One-time setup fee (₹)</label><input id="setupFee" name="setupFee" type="number" step="0.01" className="input" defaultValue={p?.pricing?.setupFee ?? ""} /></div>
             <div className="field"><label htmlFor="gstRate">GST %</label><input id="gstRate" name="gstRate" type="number" step="0.01" className="input" defaultValue={p ? Number(p.gstRate) : 18} /></div>

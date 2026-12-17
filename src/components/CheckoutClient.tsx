@@ -101,7 +101,7 @@ export function CheckoutClient({ user, saved, methods, initial, mode }: {
         else if (res.status === 202) goToOrder(r.orderNumber);
         else setPayMsg(body.error ?? "We couldn't verify the payment. If money was deducted, it will be confirmed automatically or refunded.");
       },
-      modal: { ondismiss: () => setPayMsg("Payment was not completed. You can try again — your order is saved.") },
+      modal: { ondismiss: () => setPayMsg("Payment was not completed. You can try again. Your order is saved.") },
     });
     rz.on("payment.failed", () => setPayMsg("The payment failed. Please try again or use a different method."));
     rz.open();
@@ -266,7 +266,7 @@ export function CheckoutClient({ user, saved, methods, initial, mode }: {
               ) : null}
               {paying?.mode === "dev" && (
                 <div className="alert alert--warn">
-                  <strong>Development mode — no payment gateway configured.</strong>
+                  <strong>Development mode: no payment gateway configured.</strong>
                   <p className="small">Order {paying.orderNumber} was created. Use the button below to simulate a successful payment. This is disabled in production.</p>
                   <button type="button" className="btn btn--dark btn--sm" style={{ marginTop: 8 }} onClick={simulate}>Simulate successful payment</button>
                 </div>

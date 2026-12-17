@@ -43,7 +43,7 @@ export function Uploader({
           const msg = e instanceof Error ? e.message.replace(/^Vercel Blob: /, "") : "";
           fail(/too many|supported|larger|size/i.test(msg) ? msg : "Upload failed. Please check your connection and try again.");
         }
-      }).catch(() => fail("Network error — check your connection and retry."));
+      }).catch(() => fail("Network error. Check your connection and retry."));
       return;
     }
     viaServer();
@@ -59,7 +59,7 @@ export function Uploader({
       if (xhr.status >= 200 && xhr.status < 300 && body.file) done(body.file);
       else fail(body.error ?? "Upload failed. Please try again.");
     };
-    xhr.onerror = () => fail("Network error — check your connection and retry.");
+    xhr.onerror = () => fail("Network error. Check your connection and retry.");
     xhr.open("POST", endpoint);
     xhr.send(fd);
     }

@@ -87,7 +87,7 @@ function DesignInner({ product, reset }: { product?: string; reset: () => void }
           <label htmlFor="service">What do you need?<span className="req"> *</span></label>
           <select id="service" name="service" defaultValue={s?.data?.service ?? ""}>
             <option value="" disabled>Choose a service</option>
-            <option>New design from scratch</option><option>Adapt my existing logo / brand</option><option>Fix my file for print</option><option>Packaging / label design</option><option>Not sure — please advise</option>
+            <option>New design from scratch</option><option>Adapt my existing logo / brand</option><option>Fix my file for print</option><option>Packaging / label design</option><option>Not sure, please advise</option>
           </select>
           <FieldError state={s} name="service" />
         </div>

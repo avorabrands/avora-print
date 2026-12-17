@@ -26,7 +26,7 @@ export default async function Customer({ params }: { params: Promise<{ id: strin
         {me.role === "admin" && <form action={toggleUserActive.bind(null, u.id)}><button className="btn btn--outline btn--sm">{u.isActive ? "Disable account" : "Enable account"}</button></form>}
       </div>
       <div className="grid grid--3">
-        <div className="card card--pad small"><strong>Contact</strong><br />{u.email}<br />{u.phone}<br />{u.company}{u.gstin && <> · GSTIN {u.gstin}</>}<br /><span className="muted">Joined {dateFmt(u.createdAt)} · last login {u.lastLoginAt ? dateFmt(u.lastLoginAt, true) : "—"}</span></div>
+        <div className="card card--pad small"><strong>Contact</strong><br />{u.email}<br />{u.phone}<br />{u.company}{u.gstin && <> · GSTIN {u.gstin}</>}<br /><span className="muted">Joined {dateFmt(u.createdAt)} · last login {u.lastLoginAt ? dateFmt(u.lastLoginAt, true) : "-"}</span></div>
         <div className="card card--pad small"><strong>Addresses</strong>{addrs.length === 0 ? <p className="muted">None saved.</p> : addrs.map((a) => <p key={a.id}>{a.label}: {a.data.line1}, {a.data.city} {a.data.pincode}</p>)}</div>
         <div className="card card--pad small"><strong>Enquiries</strong>{enqs.length === 0 ? <p className="muted">None.</p> : enqs.map((e) => <p key={e.id}><Link className="link" href={`/admin/enquiries/${e.id}`}>{e.reference}</Link> · {ENQUIRY_TYPES[e.type]} · {e.status}</p>)}</div>
       </div>

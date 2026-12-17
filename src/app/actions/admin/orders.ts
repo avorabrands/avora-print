@@ -83,7 +83,7 @@ export async function sendProof(orderId: string, itemId: number, _: FormState, f
   await db.update(orderItems).set({ artworkStatus: "proof-sent" }).where(eq(orderItems.id, itemId));
   await db.insert(orderEvents).values({ orderId, note: `Proof v${version} shared for ${it.productName}. Please review and approve.`, isPublic: true, createdBy: u.id });
   const [o] = await db.select().from(orders).where(eq(orders.id, orderId));
-  await sendMail(o.email, `Proof ready for approval — ${o.orderNumber}`, "Your proof is ready", [`We've prepared proof v${version} for ${it.productName}.`, message, "Please review it and approve, or request changes. Printing starts after approval."].filter(Boolean), { label: "Review proof", href: `${SITE_URL}/track-order?order=${o.orderNumber}` });
+  await sendMail(o.email, `Proof ready for approval: ${o.orderNumber}`, "Your proof is ready", [`We've prepared proof v${version} for ${it.productName}.`, message, "Please review it and approve, or request changes. Printing starts after approval."].filter(Boolean), { label: "Review proof", href: `${SITE_URL}/track-order?order=${o.orderNumber}` });
   await logActivity(u, `sent proof v${version}`, "order", orderId);
   revalidatePath(`/admin/orders/${orderId}`);
   return { ok: true, message: canSendEmail() ? `Proof v${version} sent to customer.` : `Proof v${version} saved. Email isn't set up, so let the customer know on WhatsApp or phone.` };

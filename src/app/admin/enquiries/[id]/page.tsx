@@ -39,7 +39,7 @@ export default async function AdminEnquiry({ params }: { params: Promise<{ id: s
           {Object.keys(e.details).length > 0 && <div><span className="muted">Selections:</span> {Object.entries(e.details).map(([k, v]) => `${k}: ${v}`).join(" · ")}</div>}
           {e.message && <div style={{ whiteSpace: "pre-wrap" }}><span className="muted">Message:</span><br />{e.message}</div>}
           {fileRows.length > 0 && <div><span className="muted">Files:</span><ul>{fileRows.map((f) => <li key={f.id}><a className="link" href={`/api/files/${f.id}`} target="_blank" rel="noopener">{f.originalName}</a></li>)}</ul></div>}
-          <div className="muted">Received {dateFmt(e.createdAt, true)} · source: {e.source ?? "—"}</div>
+          <div className="muted">Received {dateFmt(e.createdAt, true)} · source: {e.source ?? "-"}</div>
         </section>
         <div className="stack">
           <section className="card card--pad">

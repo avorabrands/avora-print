@@ -5,7 +5,7 @@ import { dateFmt, inr, ORDER_STATUSES, PAYMENT_LABELS, statusLabel } from "@/lib
 import { OrderArtworkUpload, PayNow, ProofResponse, ReviewForm } from "./OrderClient";
 import { FileIcon } from "./icons";
 
-const ART_LABEL: Record<string, string> = { awaiting: "Awaiting artwork", "in-review": "Artwork in review", "proof-sent": "Proof sent — awaiting your approval", approved: "Artwork approved", "changes-requested": "Changes requested" };
+const ART_LABEL: Record<string, string> = { awaiting: "Awaiting artwork", "in-review": "Artwork in review", "proof-sent": "Proof sent, awaiting your approval", approved: "Artwork approved", "changes-requested": "Changes requested" };
 
 export function OrderView({ b, mode, admin = false }: { b: OrderBundle; mode: string; admin?: boolean }) {
   const { order: o, items, events, proofs, files } = b;
@@ -94,7 +94,7 @@ export function OrderView({ b, mode, admin = false }: { b: OrderBundle; mode: st
               <div>
                 <h3 className="h4">{it.productSlug && !admin ? <Link href={`/products/${it.productSlug}`}>{it.productName}</Link> : it.productName}</h3>
                 <p className="small muted">{it.options.map((x) => `${x.label}: ${x.value}`).join(" · ")} · Qty {it.quantity.toLocaleString("en-IN")}</p>
-                <p className="small" style={{ marginTop: 6 }}><span className="tag tag--soft">{it.artworkMode === "design-service" && it.artworkStatus === "awaiting" ? "Design by Avora — our designer will contact you" : ART_LABEL[it.artworkStatus] ?? it.artworkStatus}</span></p>
+                <p className="small" style={{ marginTop: 6 }}><span className="tag tag--soft">{it.artworkMode === "design-service" && it.artworkStatus === "awaiting" ? "Design by Avora. Our designer will contact you" : ART_LABEL[it.artworkStatus] ?? it.artworkStatus}</span></p>
                 {it.artworkFileIds.length > 0 && (
                   <ul className="file-list" style={{ marginTop: 8 }}>
                     {it.artworkFileIds.map((fid) => files[fid] && <li key={fid} className="file-item"><FileIcon size={16} /><a className="file-item__name link" href={`/api/files/${fid}`} target="_blank" rel="noopener">{files[fid].name}</a></li>)}

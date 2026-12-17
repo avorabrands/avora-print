@@ -19,7 +19,7 @@ export default async function CartPage() {
         <div className="empty">
           <CartIcon size={48} />
           <h1>Your cart is empty</h1>
-          <p>Browse business cards, packaging, apparel, gifts and more — then come back here to check out.</p>
+          <p>Browse business cards, packaging, apparel, gifts and more, then come back here to check out.</p>
           <div className="row" style={{ gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
             <Link className="btn btn--primary" href="/products">Explore products</Link>
             <Link className="btn btn--outline" href="/bulk-orders">Get a bulk quote</Link>

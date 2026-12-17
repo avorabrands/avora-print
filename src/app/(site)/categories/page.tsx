@@ -5,7 +5,7 @@ import { getCategoryTree } from "@/lib/catalog";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "All Categories — Printing, Packaging & Merchandise",
+  title: "All Categories | Printing, Packaging & Merchandise",
   description: "Explore every Avora Print category: business stationery, marketing print, packaging and labels, apparel, corporate gifts, photo gifts, documents and signage.",
   alternates: { canonical: "/categories" },
 };

@@ -6,7 +6,7 @@ import { DesignForm } from "@/components/EnquiryForms";
 
 export const metadata: Metadata = {
   title: "Custom Design Services for Print",
-  description: "Get print-ready artwork designed by the Avora Brands creative team — business cards, packaging, labels, apparel and marketing material, with proof approval before printing.",
+  description: "Get print-ready artwork designed by the Avora Brands creative team: business cards, packaging, labels, apparel and marketing material, with proof approval before printing.",
   alternates: { canonical: "/design-services" },
 };
 
@@ -25,15 +25,14 @@ export default async function DesignServices({ searchParams }: { searchParams: P
       <section className="section section--tight">
         <div className="container split" style={{ alignItems: "start" }}>
           <div className="stack">
-            <span className="eyebrow">Design support</span>
             <h1 className="h1" style={{ fontSize: "clamp(32px,4.4vw,52px)" }}>Don&apos;t have print-ready artwork? We&apos;ll design it.</h1>
-            <p className="lead">Avora Print is backed by Avora Brands&apos; in-house creative team. Send us your logo and an idea — we&apos;ll prepare artwork that&apos;s sized, bled and colour-set correctly for the product you&apos;re ordering.</p>
+            <p className="lead">Avora Print is backed by Avora Brands&apos; in-house creative team. Send us your logo and an idea, and we&apos;ll prepare artwork that&apos;s sized, bled and colour-set correctly for the product you&apos;re ordering.</p>
             <ul className="check-list">
               <li>New designs for cards, stationery, packaging, labels, apparel and signage</li>
               <li>Adapting your existing brand to new products</li>
               <li>Fixing files: resolution, bleed, safe margins and CMYK conversion</li>
             </ul>
-            <p className="small muted">Design work is quoted separately based on scope. We don&apos;t offer an online design editor — every design is prepared by a person on our team and shared with you as a proof.</p>
+            <p className="small muted">Design work is quoted separately based on scope. We don&apos;t offer an online design editor. Every design is prepared by a person on our team and shared with you as a proof.</p>
             <div className="media" style={{ aspectRatio: "16/10", position: "relative", borderRadius: 16, overflow: "hidden" }}><Image src="/images/img-letterhead.webp" alt="Branded stationery designed by Avora" fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectFit: "cover" }} /></div>
           </div>
           <div className="card card--pad" style={{ padding: 28 }}>

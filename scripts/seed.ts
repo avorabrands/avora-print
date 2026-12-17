@@ -69,10 +69,10 @@ async function main() {
     if (!categoryId) throw new Error(`Unknown category ${p.cat} for ${p.slug}`);
     const main = p.images[0];
     const gallery: s.ImageRef[] = [
-      { url: `/images/${main}.webp`, alt: `${p.name} — product mockup` },
-      { url: `/images/detail/${main}-1.webp`, alt: `${p.name} — close-up detail` },
-      { url: `/images/detail/${main}-2.webp`, alt: `${p.name} — finish detail` },
-      ...p.images.slice(1).map((i) => ({ url: `/images/${i}.webp`, alt: `${p.name} — in use` })),
+      { url: `/images/${main}.webp`, alt: `${p.name}: product mockup` },
+      { url: `/images/detail/${main}-1.webp`, alt: `${p.name}: close-up detail` },
+      { url: `/images/detail/${main}-2.webp`, alt: `${p.name}: finish detail` },
+      ...p.images.slice(1).map((i) => ({ url: `/images/${i}.webp`, alt: `${p.name}: in use` })),
     ];
     const t = p.tpl;
     const values = {
@@ -152,7 +152,7 @@ async function main() {
       console.log(`admin user created: ${email}`);
     } else console.log("admin user already exists");
   } else {
-    console.log("ADMIN_EMAIL / ADMIN_PASSWORD not set — no admin user created.");
+    console.log("ADMIN_EMAIL / ADMIN_PASSWORD not set, so no admin user created.");
   }
 
   if (!fs.existsSync("public/images/detail")) console.warn("detail images missing");

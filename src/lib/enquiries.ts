@@ -24,13 +24,13 @@ export async function createEnquiry(v: Omit<typeof enquiries.$inferInsert, "refe
   const reference = makeRef("ENQ");
   const [row] = await db.insert(enquiries).values({ ...v, reference }).returning();
   const label = ENQUIRY_TYPES[row.type] ?? row.type;
-  await notifyTeam(`New ${label.toLowerCase()} — ${reference}`, [
+  await notifyTeam(`New ${label.toLowerCase()}: ${reference}`, [
     `${row.name}${row.business ? ` (${row.business})` : ""} · ${row.email} · ${row.phone}`,
     row.productInterest || row.category ? `Product: ${row.productInterest ?? row.category}` : "",
     row.quantity ? `Quantity: ${row.quantity}` : "",
     row.message ? `Message: ${row.message.slice(0, 500)}` : "",
   ].filter(Boolean), `${SITE_URL}/admin/enquiries/${row.id}`);
-  await sendMail(row.email, `We received your request — ${reference}`, "Thanks — we've received your request.", [
+  await sendMail(row.email, `We received your request: ${reference}`, "Thanks, we've received your request.", [
     `Hi ${row.name.split(" ")[0]}, your ${label.toLowerCase()} reference is ${reference}.`,
     "Our team will review the details and get back to you during working hours (Monday – Saturday, 9 AM – 6 PM).",
   ]);

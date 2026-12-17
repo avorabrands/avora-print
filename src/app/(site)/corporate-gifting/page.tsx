@@ -8,8 +8,8 @@ import { ProductCard } from "@/components/ProductCard";
 import { BulkForm } from "@/components/EnquiryForms";
 
 export const metadata: Metadata = {
-  title: "Corporate Gifting — Branded Gifts & Welcome Kits",
-  description: "Branded corporate gifts, employee welcome kits, festive hampers and client gift sets — customised with your logo and delivered across India.",
+  title: "Corporate Gifting | Branded Gifts & Welcome Kits",
+  description: "Branded corporate gifts, employee welcome kits, festive hampers and client gift sets, customised with your logo and delivered across India.",
   alternates: { canonical: "/corporate-gifting" },
 };
 export const dynamic = "force-dynamic";
@@ -22,9 +22,8 @@ export default async function CorporateGifting() {
       <div className="container"><Breadcrumbs items={[{ name: "Corporate Gifting", href: "/corporate-gifting" }]} /></div>
       <section className="cat-banner container" style={{ marginTop: 12 }}>
         <div className="cat-banner__text">
-          <span className="eyebrow">Corporate gifting</span>
-          <h1 className="h1" style={{ fontSize: "clamp(28px,3.8vw,44px)" }}>Gifts that carry your brand into people&apos;s everyday lives.</h1>
-          <p className="lead">Employee onboarding kits, client appreciation gifts, festive hampers and event giveaways — curated, branded and packed by the Avora team.</p>
+          <h1 className="h1" style={{ fontSize: "clamp(28px,3.8vw,44px)" }}>Corporate gifts with your logo</h1>
+          <p className="lead">Employee onboarding kits, client appreciation gifts, festive hampers and event giveaways. We source, brand and pack them for you.</p>
           <div className="row" style={{ gap: 10, flexWrap: "wrap", marginTop: 16 }}><a className="btn btn--primary" href="#quote">Plan a gifting order</a><Link className="btn btn--outline" href="/categories/corporate-gifts">Explore Corporate Gifts</Link></div>
         </div>
         <div className="cat-banner__img"><Image src="/images/disc-corporate-gifts.webp" alt="Branded corporate gift set" fill priority sizes="(max-width: 900px) 100vw, 45vw" /></div>
@@ -50,7 +49,7 @@ export default async function CorporateGifting() {
               <li>We help shortlist products to fit your budget and audience</li>
               <li>Logo placement mock-ups shared for approval before production</li>
               <li>Custom packaging, inserts and personalised notes on request</li>
-              <li>Delivery to one office or multiple addresses — just share the list</li>
+              <li>Delivery to one office or multiple addresses. Just share the list</li>
             </ul>
             <div style={{ position: "relative", aspectRatio: "4/3", borderRadius: 16, overflow: "hidden" }}><Image src="/images/hamper-clients.webp" alt="Festive corporate hamper" fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectFit: "cover" }} /></div>
           </div>

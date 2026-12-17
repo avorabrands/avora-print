@@ -23,7 +23,7 @@ export const solutionSeeds: SolutionSeed[] = [
     content: {
       heroTitle: "Launch with a brand that looks established from day one.",
       heroText: "From your first business card to your first investor meeting, get every printed touchpoint designed and produced in one place.",
-      intro: "New companies need many things at once — and they all need to look like they belong to the same brand. Avora Print combines Avora Brands' in-house design team with production, so your logo, colours and messaging stay consistent across stationery, merch and launch material.",
+      intro: "New companies need many things at once, and they all need to look like they belong to the same brand. Avora Print combines Avora Brands' in-house design team with production, so your logo, colours and messaging stay consistent across stationery, merch and launch material.",
       useCases: [
         { title: "Founders' first kit", text: "Business cards, letterheads, email-ready letterhead PDFs and a branded notebook for meetings.", image: img("img-business-cards") },
         { title: "Team & culture", text: "T-shirts, hoodies and welcome kits that make early hires feel part of something.", image: img("promo-team-apparel") },
@@ -37,7 +37,7 @@ export const solutionSeeds: SolutionSeed[] = [
       ],
       faqs: [
         { q: "We only have a logo. Can you help with the rest?", a: "Yes. Our design team can build business cards, letterheads and launch material from your logo and brand colours. Request design help on any product or use the Custom Design form." },
-        { q: "Can we order small quantities first?", a: "Many products start at low minimum quantities — the minimum is shown on every product page." },
+        { q: "Can we order small quantities first?", a: "Many products start at low minimum quantities. The minimum is shown on every product page." },
       ],
       gallery: [img("img-brand"), img("cat-business-essentials"), img("disc-corporate-gifts")],
     },
@@ -52,7 +52,7 @@ export const solutionSeeds: SolutionSeed[] = [
     content: {
       heroTitle: "Print that makes every table, takeaway and counter feel on-brand.",
       heroText: "Menus that survive service, packaging that travels well, and uniforms your team is proud to wear.",
-      intro: "Food businesses go through printed material fast — menus get spills, offers change weekly and takeaway volumes grow. We help cafes, restaurants, bakeries and cloud kitchens keep everything consistent and easy to reorder.",
+      intro: "Food businesses go through printed material fast: menus get spills, offers change weekly and takeaway volumes grow. We help cafes, restaurants, bakeries and cloud kitchens keep everything consistent and easy to reorder.",
       useCases: [
         { title: "Dine-in", text: "Laminated menus, table tents with QR codes, coasters and danglers for offers.", image: img("cat-restaurant") },
         { title: "Takeaway & delivery", text: "Food-grade boxes, kraft bags, sticker seals and thank-you cards for delivery orders.", image: img("pc-kraft-bags") },
@@ -65,7 +65,7 @@ export const solutionSeeds: SolutionSeed[] = [
         { title: "Seasonal menu help", text: "Our designers can update prices and dishes when your menu changes." },
       ],
       faqs: [
-        { q: "Can you update our existing menu design?", a: "Yes — share your current menu and the changes, and our design team will prepare a proof for approval before printing." },
+        { q: "Can you update our existing menu design?", a: "Yes. Share your current menu and the changes, and our design team will prepare a proof for approval before printing." },
         { q: "Is your food packaging food-safe?", a: "We offer food-grade board options for packaging in direct contact with food. Mention your use case and our team will recommend the right material." },
       ],
       gallery: [img("pc-flyers"), img("cat-packaging"), img("pc-circle-labels")],
@@ -94,7 +94,7 @@ export const solutionSeeds: SolutionSeed[] = [
         { title: "Matching inserts", text: "Labels, cards and tape that match the box design." },
       ],
       faqs: [
-        { q: "Do you provide box dielines?", a: "Yes. Once you confirm a size and style, our team shares a dieline for your designer — or our designers can create the artwork for you." },
+        { q: "Do you provide box dielines?", a: "Yes. Once you confirm a size and style, our team shares a dieline for your designer, or our designers can create the artwork for you." },
         { q: "What is the minimum order for custom boxes?", a: "Minimums depend on box style and printing method. Each product page shows the starting quantity; request a quote for exact pricing." },
       ],
       gallery: [img("disc-packaging"), img("cat-packaging"), img("pc-circle-labels")],
@@ -109,7 +109,7 @@ export const solutionSeeds: SolutionSeed[] = [
     products: ["standard-business-cards", "letterheads", "pvc-id-cards", "printed-lanyards", "employee-welcome-kits", "office-name-plates", "acrylic-logo-signs", "corporate-diaries"],
     content: {
       heroTitle: "Everything your office prints, managed by one reliable partner.",
-      heroText: "Business cards for new joiners, ID cards, signage, diaries and welcome kits — with brand consistency across teams.",
+      heroText: "Business cards for new joiners, ID cards, signage, diaries and welcome kits, with brand consistency across teams.",
       intro: "Admin, HR and marketing teams juggle many printing vendors. Avora Print brings business stationery, employee merchandise and office signage together with clear quotations and a single point of contact.",
       useCases: [
         { title: "HR & onboarding", text: "Welcome kits, ID cards, lanyards and business cards for every new joiner.", image: img("disc-corporate-gifts") },
@@ -167,7 +167,7 @@ export const solutionSeeds: SolutionSeed[] = [
     products: ["roll-up-standees", "vinyl-banners", "printed-lanyards", "button-badges", "flyers-leaflets", "cotton-tote-bags", "event-invitations", "promotional-stickers"],
     content: {
       heroTitle: "Make your event impossible to miss.",
-      heroText: "Stall branding, standees, badges, lanyards and giveaways — coordinated and delivered for the big day.",
+      heroText: "Stall branding, standees, badges, lanyards and giveaways, coordinated and delivered for the big day.",
       intro: "Events have fixed dates and many moving parts. Share your event date early and our team will plan artwork, proofs and production so everything arrives on time.",
       useCases: [
         { title: "Exhibition stalls", text: "Roll-up standees, backdrops, table covers and brochures.", image: img("img-standee") },
@@ -196,7 +196,7 @@ export const solutionSeeds: SolutionSeed[] = [
     content: {
       heroTitle: "Brand every shelf, tag and shopping bag.",
       heroText: "Hang tags, carry bags, labels and in-store displays for boutiques, fashion labels and retail stores.",
-      intro: "In retail and fashion, small details — a well-made tag, a sturdy bag, a clean window display — signal quality. We help boutiques and labels get those details right.",
+      intro: "In retail and fashion, small details (a well-made tag, a sturdy bag, a clean window display) signal quality. We help boutiques and labels get those details right.",
       useCases: [
         { title: "Product branding", text: "Hang tags, woven-look labels, stickers and tissue.", image: img("cat-packaging") },
         { title: "Checkout", text: "Paper bags, thank-you cards and loyalty cards.", image: img("pc-kraft-bags") },
@@ -248,7 +248,7 @@ export const solutionSeeds: SolutionSeed[] = [
     content: {
       heroTitle: "Hospitality print that feels as considered as your service.",
       heroText: "In-room stationery, wayfinding, amenities packaging, menus and staff uniforms for hotels and resorts.",
-      intro: "Guests notice the details — notepads by the bed, the welcome card, signage that's easy to follow. We help hotels, resorts and service apartments deliver a consistent branded experience.",
+      intro: "Guests notice the details: notepads by the bed, the welcome card, signage that's easy to follow. We help hotels, resorts and service apartments deliver a consistent branded experience.",
       useCases: [
         { title: "In-room", text: "Notepads, welcome cards, door hangers and amenity labels.", image: img("pc-notepads") },
         { title: "Property", text: "Wayfinding, room numbers, acrylic signs and display boards.", image: img("cat-signage") },
@@ -296,7 +296,7 @@ export const solutionSeeds: SolutionSeed[] = [
 
 export const faqSeeds: { question: string; answer: string; topic: string; showOnHome?: boolean }[] = [
   { topic: "Orders", showOnHome: true, question: "Is there a minimum order quantity?", answer: "Yes, minimums depend on the product and printing method. The minimum quantity is shown in the quantity selector on every product page. For larger runs, use Bulk Orders to get a custom quotation." },
-  { topic: "Customisation", showOnHome: true, question: "Can I customise sizes, materials and finishes?", answer: "Each product page lists the options available for that product — such as paper, finish, size, colour or print method. If you need something not listed, use Request Custom Design or Bulk Orders and our team will check feasibility." },
+  { topic: "Customisation", showOnHome: true, question: "Can I customise sizes, materials and finishes?", answer: "Each product page lists the options available for that product, such as paper, finish, size, colour or print method. If you need something not listed, use Request Custom Design or Bulk Orders and our team will check feasibility." },
   { topic: "Artwork", showOnHome: true, question: "Which design file formats can I upload?", answer: "You can upload PDF, PNG, JPG/JPEG, SVG, AI and EPS files up to the size limit shown on the upload box. Print-ready PDFs with 3 mm bleed and fonts outlined or embedded give the best results." },
   { topic: "Artwork", showOnHome: true, question: "I don't have a design. Can you help?", answer: "Yes. Avora Print is backed by Avora Brands' in-house creative team. Choose 'Request design help' on a product or submit the Custom Design form with your requirements and references." },
   { topic: "Artwork", showOnHome: true, question: "Will I see a proof before printing?", answer: "Our team reviews every uploaded file. When changes are needed or a design is created for you, we send a digital proof. Production starts only after you approve the proof where approval is required." },
@@ -419,7 +419,7 @@ For questions about these terms, contact us through the Contact page.`,
   {
     slug: "about",
     title: "About Avora Print",
-    body: `Avora Print is the printing and customisation arm of Avora Brands — a creative studio that builds brands through design, websites, video and print.`,
+    body: `Avora Print is the printing and customisation arm of Avora Brands, a creative studio that builds brands through design, websites, video and print.`,
   },
 ];
 

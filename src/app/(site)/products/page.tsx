@@ -6,8 +6,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Listing, type SP } from "@/components/Listing";
 
 export const metadata: Metadata = {
-  title: "All Products — Custom Printing Services Online",
-  description: "Browse business cards, stationery, marketing print, packaging, labels, apparel, corporate gifts, photo gifts and signage — customise and order online across India.",
+  title: "All Products | Custom Printing Services Online",
+  description: "Browse business cards, stationery, marketing print, packaging, labels, apparel, corporate gifts, photo gifts and signage. Customise and order online across India.",
   alternates: { canonical: "/products" },
 };
 

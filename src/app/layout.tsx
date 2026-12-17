@@ -9,11 +9,11 @@ const manrope = Manrope({ subsets: ["latin"], weight: ["600", "700", "800"], var
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Avora Print — Online Printing Services in India | Make Your Brand Tangible",
+    default: "Avora Print | Online Printing Services in India | Make Your Brand Tangible",
     template: "%s | Avora Print",
   },
   description:
-    "Premium online printing and customisation from Avora Brands — business cards, stationery, custom packaging, labels, T-shirts, corporate gifts and signage, delivered across India.",
+    "Premium online printing and customisation from Avora Brands: business cards, stationery, custom packaging, labels, T-shirts, corporate gifts and signage, delivered across India.",
   applicationName: "Avora Print",
   openGraph: { type: "website", siteName: "Avora Print", locale: "en_IN", images: ["/images/share-avora.jpg"] },
   twitter: { card: "summary_large_image" },

@@ -156,12 +156,12 @@ export async function markOrderPaid(orderId: string, info: { provider: string; p
 
   if (result.changed) {
     const o = result.order;
-    await sendMail(o.email, `Order confirmed — ${o.orderNumber}`, "Thank you! Your order is confirmed.", [
+    await sendMail(o.email, `Order confirmed: ${o.orderNumber}`, "Thank you! Your order is confirmed.", [
       `Hi ${o.customerName.split(" ")[0]}, we've received your payment of ${inr(o.total)} for order ${o.orderNumber}.`,
       "Next, our team reviews your artwork. If anything needs changing, or if you asked for design help, we'll send a proof for your approval before printing.",
       "You can follow every step from your order page.",
     ], { label: "Track your order", href: `${SITE_URL}/track-order?order=${o.orderNumber}` });
-    await notifyTeam(`New paid order ${o.orderNumber} — ${inr(o.total)}`, [`${o.customerName} · ${o.email} · ${o.phone}`, `Delivery: ${o.deliveryMethod}`], `${SITE_URL}/admin/orders/${o.id}`);
+    await notifyTeam(`New paid order ${o.orderNumber}: ${inr(o.total)}`, [`${o.customerName} · ${o.email} · ${o.phone}`, `Delivery: ${o.deliveryMethod}`], `${SITE_URL}/admin/orders/${o.id}`);
   }
   return result;
 }

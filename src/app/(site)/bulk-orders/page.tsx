@@ -22,8 +22,7 @@ export default async function BulkOrders({ searchParams }: { searchParams: Promi
       <section className="section section--tight">
         <div className="container split" style={{ alignItems: "start" }}>
           <div className="stack">
-            <span className="eyebrow">Bulk & business orders</span>
-            <h1 className="h1" style={{ fontSize: "clamp(32px,4.4vw,52px)" }}>Big Ideas. Bigger Orders. Better Printing Solutions.</h1>
+            <h1 className="h1" style={{ fontSize: "clamp(32px,4.4vw,52px)" }}>Bulk and business orders</h1>
             <p className="lead">Planning a large print run, a company-wide merchandise order or packaging for a product launch? Tell us what you need and we&apos;ll come back with a quotation built around your quantities, specifications and timeline.</p>
             <ul className="check-list">
               <li>Custom sizes, materials and finishes beyond the standard options</li>
@@ -31,7 +30,7 @@ export default async function BulkOrders({ searchParams }: { searchParams: Promi
               <li>Artwork checks and design support from the Avora Brands team</li>
               <li>Split deliveries to multiple locations on request</li>
             </ul>
-            <div className="media" style={{ aspectRatio: "16/10", position: "relative", borderRadius: 16, overflow: "hidden" }}><Image src="/images/img-packaging.webp" alt="Bulk custom packaging and printed material" fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectFit: "cover" }} /></div>
+            <div className="media" style={{ aspectRatio: "4/3", position: "relative", borderRadius: 16, overflow: "hidden" }}><Image src="/images/disc-packaging.webp" alt="Bulk custom packaging and printed material" fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectFit: "cover" }} /></div>
             <a className="btn btn--wa" href={whatsappLink(contact.whatsapp, `Hi Avora, I'd like a bulk quotation${product ? ` for ${product}` : ""}.`)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Discuss on WhatsApp</a>
           </div>
           <div className="card card--pad" style={{ padding: 28 }}>

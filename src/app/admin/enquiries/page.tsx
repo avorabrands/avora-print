@@ -27,7 +27,7 @@ export default async function AdminEnquiries({ searchParams }: { searchParams: P
       <div className="table-wrap"><table className="table">
         <thead><tr><th>Reference</th><th>Type</th><th>From</th><th>Interest</th><th>Qty</th><th>Status</th><th>Received</th></tr></thead>
         <tbody>{rows.length === 0 ? <tr><td colSpan={7} className="muted">No enquiries.</td></tr> : rows.map((e) => (
-          <tr key={e.id}><td><Link className="link" href={`/admin/enquiries/${e.id}`}>{e.reference}</Link></td><td className="small">{ENQUIRY_TYPES[e.type] ?? e.type}</td><td>{e.name}<div className="xs muted">{e.business ?? e.email}</div></td><td className="small">{e.productInterest ?? e.category ?? "—"}</td><td className="small">{e.quantity ?? "—"}</td><td><span className={`tag ${e.status === "new" ? "tag--warn" : e.status === "won" ? "tag--success" : "tag--soft"}`}>{e.status}</span></td><td className="small nowrap">{dateFmt(e.createdAt, true)}</td></tr>
+          <tr key={e.id}><td><Link className="link" href={`/admin/enquiries/${e.id}`}>{e.reference}</Link></td><td className="small">{ENQUIRY_TYPES[e.type] ?? e.type}</td><td>{e.name}<div className="xs muted">{e.business ?? e.email}</div></td><td className="small">{e.productInterest ?? e.category ?? "-"}</td><td className="small">{e.quantity ?? "-"}</td><td><span className={`tag ${e.status === "new" ? "tag--warn" : e.status === "won" ? "tag--success" : "tag--soft"}`}>{e.status}</span></td><td className="small nowrap">{dateFmt(e.createdAt, true)}</td></tr>
         ))}</tbody>
       </table></div>
     </>

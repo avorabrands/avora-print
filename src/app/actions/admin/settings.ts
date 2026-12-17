@@ -141,7 +141,7 @@ const solutionSchema = z.object({ heroTitle: z.string().min(5), heroText: z.stri
 export async function saveSolution(id: number, _: FormState, fd: FormData): Promise<FormState> {
   const u = await staff("content");
   let content: SolutionContent;
-  try { content = solutionSchema.parse(JSON.parse(s(fd, "content"))); } catch { return { error: "Content JSON is invalid — check commas and quotes." }; }
+  try { content = solutionSchema.parse(JSON.parse(s(fd, "content"))); } catch { return { error: "Content JSON is invalid. Check commas and quotes." }; }
   await db.update(solutions).set({ name: s(fd, "name"), shortName: s(fd, "shortName"), summary: s(fd, "summary"), image: s(fd, "image"), content, productSlugs: s(fd, "productSlugs").split(",").map((x) => x.trim()).filter(Boolean), isActive: b(fd, "isActive"), sortOrder: n(fd, "sortOrder") ?? 0 }).where(eq(solutions.id, id));
   await logActivity(u, "updated solution page", "solution", id);
   return done("/admin/content/solutions");

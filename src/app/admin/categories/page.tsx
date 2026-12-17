@@ -13,7 +13,7 @@ function CatFields({ c, tops }: { c?: Category; tops: Category[] }) {
     <>
       <div className="form-row"><div className="field"><label>Name</label><input name="name" className="input" defaultValue={c?.name} required /></div><div className="field"><label>Slug</label><input name="slug" className="input" defaultValue={c?.slug} /></div></div>
       <div className="form-row">
-        <div className="field"><label>Parent</label><select name="parentId" defaultValue={c?.parentId ?? ""}><option value="">— Top level —</option>{tops.filter((t) => t.id !== c?.id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></div>
+        <div className="field"><label>Parent</label><select name="parentId" defaultValue={c?.parentId ?? ""}><option value="">Top level</option>{tops.filter((t) => t.id !== c?.id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></div>
         <div className="field"><label>Sort order</label><input name="sortOrder" type="number" className="input" defaultValue={c?.sortOrder ?? 0} /></div>
       </div>
       <div className="field"><label>Tagline</label><input name="tagline" className="input" defaultValue={c?.tagline ?? ""} /></div>

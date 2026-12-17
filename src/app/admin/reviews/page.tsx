@@ -17,7 +17,7 @@ export default async function Reviews() {
       <p className="small muted">Reviews can be submitted only by customers for delivered orders. Approved reviews appear on product pages and (if any exist) on the homepage. Never add reviews that weren&apos;t written by real customers.</p>
       {rows.length === 0 ? <div className="card card--pad muted">No reviews yet.</div> : rows.map(({ r, p, slug }) => (
         <div key={r.id} className="card card--pad stack" style={{ gap: 6 }}>
-          <div className="row row--between"><div><strong>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</strong> {r.title && <strong>— {r.title}</strong>}</div><span className={`tag ${r.status === "approved" ? "tag--success" : r.status === "pending" ? "tag--warn" : "tag--muted"}`}>{r.status}</span></div>
+          <div className="row row--between"><div><strong>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</strong> {r.title && <strong>· {r.title}</strong>}</div><span className={`tag ${r.status === "approved" ? "tag--success" : r.status === "pending" ? "tag--warn" : "tag--muted"}`}>{r.status}</span></div>
           <p className="small">{r.body}</p>
           <p className="xs muted">{r.authorName} · <Link className="link" href={`/products/${slug}`}>{p}</Link> · {dateFmt(r.createdAt)}{r.orderId ? " · verified order" : ""}</p>
           <div className="row" style={{ gap: 8 }}>

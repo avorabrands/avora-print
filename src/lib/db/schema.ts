@@ -232,7 +232,7 @@ export const reviews = pgTable("reviews", {
   rating: integer("rating").notNull(),
   title: text("title"),
   body: text("body").notNull(),
-  /** pending | approved | rejected — only approved, order-verified reviews are shown */
+  /** pending | approved | rejected, only approved, order-verified reviews are shown */
   status: text("status").notNull().default("pending"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -354,7 +354,7 @@ export const orders = pgTable(
     shipping: numeric("shipping", { precision: 12, scale: 2 }).notNull(),
     total: numeric("total", { precision: 12, scale: 2 }).notNull(),
     couponCode: text("coupon_code"),
-    /** order lifecycle status — see ORDER_STATUSES */
+    /** order lifecycle status, see ORDER_STATUSES */
     status: text("status").notNull().default("placed"),
     /** pending | paid | failed | refunded | cod */
     paymentStatus: text("payment_status").notNull().default("pending"),

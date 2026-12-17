@@ -39,7 +39,7 @@ export default async function Coupons() {
   return (
     <div className="stack stack--lg">
       <div className="admin__head"><h1>Coupons &amp; promotions</h1></div>
-      <p className="small muted">Only coupons marked public appear on the Offers page. Announcement bar messages are managed in Website content — only mention offers that exist here.</p>
+      <p className="small muted">Only coupons marked public appear on the Offers page. Announcement bar messages are managed in Website content. Only mention offers that exist here.</p>
       <details className="card card--pad" open={rows.length === 0}><summary style={{ cursor: "pointer", fontWeight: 700 }}>Create coupon</summary><div style={{ marginTop: 16 }}><AdminForm action={saveCoupon.bind(null, null)} submit="Create coupon" resetOnSuccess><Fields /></AdminForm></div></details>
       {rows.map((c) => (
         <details key={c.id} className="card card--pad">

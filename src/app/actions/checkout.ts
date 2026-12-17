@@ -84,11 +84,11 @@ export async function placeOrder(payload: CheckoutPayload): Promise<PlaceOrderRe
       return { ok: true, orderNumber: order.orderNumber, mode, razorpay: { key: razorpayKeyId(), orderId: rzpId, amount: orderTotalPaise(order.total), name: order.customerName, email: order.email, contact: order.phone } };
     }
     if (mode === "payment-link") {
-      await sendMail(order.email, `Order received — ${order.orderNumber}`, "We've received your order.", [
+      await sendMail(order.email, `Order received: ${order.orderNumber}`, "We've received your order.", [
         `Order ${order.orderNumber} for ${inr(order.total)} is reserved.`,
         "Our team will send you a secure payment link shortly. Production begins once payment is received and artwork is approved.",
       ], { label: "View order", href: `${SITE_URL}/track-order?order=${order.orderNumber}` });
-      await notifyTeam(`Order ${order.orderNumber} awaiting payment link — ${inr(order.total)}`, [`${order.customerName} · ${order.email} · ${order.phone}`], `${SITE_URL}/admin/orders/${order.id}`);
+      await notifyTeam(`Order ${order.orderNumber} awaiting payment link: ${inr(order.total)}`, [`${order.customerName} · ${order.email} · ${order.phone}`], `${SITE_URL}/admin/orders/${order.id}`);
     }
     return { ok: true, orderNumber: order.orderNumber, mode };
   } catch (e) {

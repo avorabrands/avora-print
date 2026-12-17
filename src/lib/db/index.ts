@@ -10,7 +10,7 @@ const get = () => g.__avoraDb ?? (g.__avoraDb = createDb());
 
 /**
  * Production: DATABASE_URL (PostgreSQL). Local development without DATABASE_URL:
- * an embedded PostgreSQL (PGlite) stored in ./.data/pglite — same SQL dialect.
+ * an embedded PostgreSQL (PGlite) stored in ./.data/pglite, same SQL dialect.
  * Connected lazily on first query, so builds don't need database access.
  */
 export const db: DB = new Proxy({} as DB, {

@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const s = await getSolution((await params).slug);
   if (!s) return { title: "Not found" };
-  return { title: `${s.name} — Printing Solutions`, description: s.summary, alternates: { canonical: `/business-solutions/${s.slug}` }, openGraph: { images: [s.image] } };
+  return { title: `${s.name} | Printing Solutions`, description: s.summary, alternates: { canonical: `/business-solutions/${s.slug}` }, openGraph: { images: [s.image] } };
 }
 
 export default async function Solution({ params }: P) {

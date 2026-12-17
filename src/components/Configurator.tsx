@@ -139,7 +139,7 @@ export function Configurator({ product: p, shipping, uploads, whatsapp, saved, e
             </div>
           )}
         </div>
-        <p id="qty-hint" className="hint mt-8">{tierHint ?? (quoteOnly ? "Need a different quantity? Enter it above — we'll quote for it." : "Bigger quantity? Unit price drops automatically at higher tiers.")}</p>
+        <p id="qty-hint" className="hint mt-8">{tierHint ?? (quoteOnly ? "Need a different quantity? Enter it above and we'll quote for it." : "Bigger quantity? Unit price drops automatically at higher tiers.")}</p>
       </div>
 
       {quoteOnly ? (
@@ -188,7 +188,7 @@ export function Configurator({ product: p, shipping, uploads, whatsapp, saved, e
             <button className="btn btn--primary btn--lg" disabled={pending || !price.ok} onClick={() => submit(true)}>Buy Now</button>
           </div>
           <div className="sticky-buy">
-            <div><div className="xs muted">Estimated</div><strong>{price.ok ? inr(price.total) : "—"}</strong></div>
+            <div><div className="xs muted">Estimated</div><strong>{price.ok ? inr(price.total) : "-"}</strong></div>
             <button className="btn btn--primary" disabled={pending || !price.ok} onClick={() => submit(false)}>{edit ? "Update item" : "Add to Cart"}</button>
           </div>
           <div className="sub-actions">
