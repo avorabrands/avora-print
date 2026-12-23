@@ -44,10 +44,6 @@ export function Configurator({ product: p, shipping, uploads, whatsapp, saved, e
   const deliveryFee = shipping && price.ok ? (shipping.freeAbove !== null && price.subtotal >= shipping.freeAbove ? 0 : shipping.fee) : null;
 
   useEffect(() => {
-    document.body.classList.add("has-sticky");
-    return () => document.body.classList.remove("has-sticky");
-  }, []);
-  useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 5000);
     return () => clearTimeout(t);

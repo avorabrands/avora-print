@@ -79,9 +79,6 @@ export async function Footer() {
           <span>Secure payments by Razorpay · UPI · Cards · Net banking</span>
         </div>
       </footer>
-      <a className="wa-float" href={whatsappLink(c.whatsapp, "Hi Avora Print, I need help with a printing order.")} target="_blank" rel="noopener" aria-label="Chat with Avora Print on WhatsApp">
-        <WhatsAppIcon size={28} />
-      </a>
     </>
   );
 }
