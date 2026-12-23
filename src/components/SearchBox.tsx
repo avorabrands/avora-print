@@ -6,7 +6,7 @@ import { SearchIcon } from "./icons";
 
 type Hit = { slug: string; name: string; image: string; category: string; type: "product" | "category" };
 
-export function SearchBox({ autoFocus = false, onNavigate }: { autoFocus?: boolean; onNavigate?: () => void }) {
+export function SearchBox() {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [rawHits, setHits] = useState<Hit[]>([]);
@@ -34,7 +34,7 @@ export function SearchBox({ autoFocus = false, onNavigate }: { autoFocus?: boole
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
-  const go = (href: string) => { setOpen(false); onNavigate?.(); router.push(href); };
+  const go = (href: string) => { setOpen(false); router.push(href); };
 
   return (
     <form
@@ -47,12 +47,12 @@ export function SearchBox({ autoFocus = false, onNavigate }: { autoFocus?: boole
       }}
       style={{ position: "relative" }}
     >
-      <label htmlFor={autoFocus ? "m-search" : "search"} className="sr-only">Search products</label>
+      <label htmlFor="search" className="sr-only">Search products</label>
       <input
-        id={autoFocus ? "m-search" : "search"}
+        id="search"
         name="q"
         className="search-input"
-        placeholder="Search business cards, boxes, T-shirts…"
+        placeholder="Search for business cards, boxes, T-shirts and more"
         value={q}
         autoComplete="off"
         role="combobox"
@@ -73,7 +73,7 @@ export function SearchBox({ autoFocus = false, onNavigate }: { autoFocus?: boole
             <p className="small muted" style={{ padding: 10 }}>No quick matches. Press Enter to search all products.</p>
           ) : (
             hits.map((h, i) => (
-              <Link key={h.type + h.slug} href={hitHref(h)} role="option" aria-selected={i === active} onClick={() => { setOpen(false); onNavigate?.(); }}>
+              <Link key={h.type + h.slug} href={hitHref(h)} role="option" aria-selected={i === active} onClick={() => setOpen(false)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={h.image} alt="" />
                 <span>
@@ -83,7 +83,7 @@ export function SearchBox({ autoFocus = false, onNavigate }: { autoFocus?: boole
               </Link>
             ))
           )}
-          <Link href={`/search?q=${encodeURIComponent(q.trim())}`} onClick={() => { setOpen(false); onNavigate?.(); }} className="link" style={{ justifyContent: "center" }}>
+          <Link href={`/search?q=${encodeURIComponent(q.trim())}`} onClick={() => setOpen(false)} className="link" style={{ justifyContent: "center" }}>
             See all results for “{q.trim()}”
           </Link>
         </div>

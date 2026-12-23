@@ -26,13 +26,13 @@ function getTransport() {
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 function layout(title: string, lines: string[], cta?: { label: string; href: string }) {
-  return `<!doctype html><html><body style="margin:0;background:#F7F7F5;font-family:Inter,Arial,sans-serif;color:#171717">
+  return `<!doctype html><html><body style="margin:0;background:#F1F5F9;font-family:Inter,Arial,sans-serif;color:#102D40">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
-<table width="560" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid #EAEAEA;border-radius:14px;padding:32px">
+<table width="560" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:32px">
 <tr><td><img src="${SITE_URL}/images/logo-avora-prints-email.png" width="200" height="40" alt="Avora Prints" style="display:block;border:0;height:40px;width:200px"></td></tr>
 <tr><td style="padding-top:20px;font-size:20px;font-weight:700">${esc(title)}</td></tr>
 ${lines.map((l) => `<tr><td style="padding-top:12px;font-size:15px;line-height:1.6;color:#444">${esc(l)}</td></tr>`).join("")}
-${cta ? `<tr><td style="padding-top:24px"><a href="${cta.href}" style="background:#0B68AB;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">${esc(cta.label)}</a></td></tr>` : ""}
+${cta ? `<tr><td style="padding-top:24px"><a href="${cta.href}" style="background:#2563EB;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">${esc(cta.label)}</a></td></tr>` : ""}
 <tr><td style="padding-top:28px;font-size:12px;color:#888">Avora Print · A division of Avora Brands</td></tr>
 </table></td></tr></table></body></html>`;
 }

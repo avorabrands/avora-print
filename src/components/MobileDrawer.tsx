@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CloseIcon, MenuIcon } from "./icons";
-import { SearchBox } from "./SearchBox";
 
 type G = { label: string; href: string; children: { name: string; slug: string }[] };
 
@@ -29,7 +28,6 @@ export function MobileDrawer({ groups, extra, loggedIn }: { groups: G[]; extra: 
           <strong>Menu</strong>
           <button className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}><CloseIcon /></button>
         </div>
-        <div className="drawer__search"><SearchBox autoFocus onNavigate={() => setOpen(false)} /></div>
         <div className="drawer__body">
           {groups.map((g) =>
             g.children.length ? (

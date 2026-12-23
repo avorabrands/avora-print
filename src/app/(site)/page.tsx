@@ -3,26 +3,33 @@ import Image from "next/image";
 import { asc, eq, and } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { banners, faqs } from "@/lib/db/schema";
-import { listProducts, getSolutions, approvedReviews } from "@/lib/catalog";
+import { listProducts, getCategoryTree, getSolutions, approvedReviews, type ProductCard } from "@/lib/catalog";
 import { getWishlistIds } from "@/lib/user-data";
-import { ProductCard } from "@/components/ProductCard";
-import { BoxIcon, PaletteIcon, ShieldIcon, SparkIcon } from "@/components/icons";
+import { getCurrentUser } from "@/lib/auth";
+import { inr } from "@/lib/format";
+import { BannerSlider, type Slide } from "@/components/BannerSlider";
+import { DealCard } from "@/components/DealCard";
+import { Rail } from "@/components/Rail";
 
 export const dynamic = "force-dynamic";
 
-const CATS = [
-  { title: "Business Cards", href: "/categories/business-cards", img: "img-business-cards", text: "Standard, premium, foil and specialty cards." },
-  { title: "Letterheads & Stationery", href: "/categories/business-stationery", img: "img-letterhead", text: "Letterheads, envelopes, folders and more." },
-  { title: "Brochures & Flyers", href: "/categories/marketing-promotions", img: "img-brochure", text: "Print that explains, promotes and sells." },
-  { title: "Stickers & Labels", href: "/categories/product-labels", img: "pc-circle-labels", text: "Product labels, logo stickers and barcodes." },
-  { title: "Packaging Boxes", href: "/categories/custom-packaging-boxes", img: "disc-packaging", text: "Product, mailer and rigid boxes." },
-  { title: "T-Shirts & Apparel", href: "/categories/apparel-merchandise", img: "disc-apparel", text: "Tees, polos, hoodies, caps and totes." },
-  { title: "Corporate Gifts", href: "/categories/corporate-gifts", img: "disc-corporate-gifts", text: "Welcome kits, drinkware and gift sets." },
-  { title: "Photo Gifts", href: "/categories/photo-gifts", img: "disc-photo-gifts", text: "Frames, canvas, mugs and keepsakes." },
-  { title: "Posters & Banners", href: "/categories/posters", img: "pc-posters", text: "Posters, flex banners and standees." },
-  { title: "ID Cards & Lanyards", href: "/categories/id-cards", img: "pc-id-cards", text: "PVC ID cards, lanyards and holders." },
-  { title: "Notebooks & Diaries", href: "/categories/notebooks", img: "pc-notepads", text: "Branded notebooks, diaries and notepads." },
-  { title: "Signage & Displays", href: "/categories/signage-displays", img: "cat-signage", text: "Acrylic signs, name plates and boards." },
+/** Built-in banners. The price line is worked out from the products in `priceOf` (or `category`), never typed in here; quote-only products show none. */
+const SLIDES: { category: string; eyebrow: string; title: string; text: string; image: string; tint: string; href?: string; priceOf?: string; dark?: boolean }[] = [
+  { category: "business-cards", eyebrow: "Business cards", title: "Cards people keep", text: "Matte, gloss, foil and clear", image: "pc-foil-card", tint: "#102d40", dark: true },
+  { category: "packaging-labels", eyebrow: "Packaging", title: "Boxes with your logo", text: "Product, mailer and rigid boxes", image: "disc-packaging", tint: "#dce8f1", priceOf: "custom-packaging-boxes" },
+  { category: "apparel-merchandise", eyebrow: "T-shirts & apparel", title: "Dress the whole team", text: "Tees, polos, caps and tote bags", image: "disc-apparel", tint: "#e6eefe", priceOf: "round-neck-t-shirts" },
+  { category: "corporate-gifts", eyebrow: "Corporate gifts", title: "Welcome kits and gift sets", text: "Bottles, notebooks, pens and mugs", image: "disc-corporate-gifts", tint: "#102d40", dark: true, href: "/corporate-gifting", priceOf: "welcome-kits" },
+  { category: "photo-gifts", eyebrow: "Photo gifts", title: "Put your photos on it", text: "Frames, canvas, mugs and magnets", image: "disc-photo-gifts", tint: "#dff2ec" },
+];
+
+/** Product rows, in order. Each lists the most popular products of one category. */
+const ROWS: { category: string; title: string }[] = [
+  { category: "business-stationery", title: "Cards and office stationery" },
+  { category: "packaging-labels", title: "Packaging and labels" },
+  { category: "apparel-merchandise", title: "T-shirts, caps and bags" },
+  { category: "corporate-gifts", title: "Corporate gifts" },
+  { category: "marketing-promotions", title: "Flyers, posters and banners" },
+  { category: "photo-gifts", title: "Photo gifts" },
 ];
 
 const NEEDS_ORDER = ["startup-branding", "restaurant-cafe-printing", "ecommerce-packaging", "corporate-office-printing", "education-campus-printing", "events-promotions", "retail-fashion-branding", "hospitality-printing", "salon-beauty-printing", "retail-store-printing"];
@@ -39,182 +46,100 @@ const NEEDS_LABEL: Record<string, string> = {
   "retail-store-printing": "Retail Businesses",
 };
 
+function Row({ id, title, note, href, items, tinted }: { id: string; title: string; note?: string; href: string; items: ProductCard[]; tinted?: boolean }) {
+  if (!items.length) return null;
+  return (
+    <section className={`shelf${tinted ? " shelf--tinted" : ""}`} aria-labelledby={id}>
+      <div className="container">
+        <div className="shelf__box">
+          <div className="shelf__head">
+            <div><h2 id={id}>{title}</h2>{note && <p>{note}</p>}</div>
+            <Link href={href} className="arrow-link">View all</Link>
+          </div>
+          <Rail label={title}>{items.map((p) => <DealCard key={p.id} p={p} />)}</Rail>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default async function Home() {
-  const [best, solutions, homeFaqs, reviews, saved, heroBanner] = await Promise.all([
-    listProducts({ bestsellers: true, sort: "popularity", perPage: 8 }),
+  const [products, tree, solutions, homeFaqs, reviews, saved, user, heroBanners] = await Promise.all([
+    listProducts({ sort: "popularity" }),
+    getCategoryTree(),
     getSolutions(),
     db.select().from(faqs).where(and(eq(faqs.isActive, true), eq(faqs.showOnHome, true))).orderBy(asc(faqs.sortOrder)),
     approvedReviews(6),
     getWishlistIds(),
-    db.select().from(banners).where(and(eq(banners.placement, "hero"), eq(banners.isActive, true))).orderBy(asc(banners.sortOrder)).limit(1),
+    getCurrentUser(),
+    db.select().from(banners).where(and(eq(banners.placement, "hero"), eq(banners.isActive, true))).orderBy(asc(banners.sortOrder)),
   ]);
-  const hero = heroBanner[0];
   const needs = NEEDS_ORDER.map((s) => solutions.find((x) => x.slug === s)).filter(Boolean) as typeof solutions;
 
+  /** Products of a category, including its sub-categories, most popular first. */
+  const inCategory = (slug: string) => {
+    const top = tree.find((t) => t.slug === slug);
+    const slugs = new Set([slug, ...(top?.children.map((c) => c.slug) ?? [])]);
+    return products.all.filter((p) => slugs.has(p.categorySlug));
+  };
+  const startingPrice = (slug: string) => {
+    const cheapest = inCategory(slug).filter((p) => p.from).sort((a, b) => a.from!.unit - b.from!.unit)[0];
+    if (!cheapest) return null;
+    const { unit } = cheapest.from!;
+    return `From ${inr(unit, { decimals: unit < 10 || !Number.isInteger(unit) })}/${cheapest.quantity.unitLabel?.replace(/s$/, "") ?? "pc"}`;
+  };
+
+  const slides: Slide[] = [
+    ...heroBanners.map((b): Slide => ({ eyebrow: b.eyebrow, title: b.title, text: b.subtitle, image: b.image, href: b.ctaHref || "/products", tint: "#dce8f1", cta: b.ctaLabel, fit: "contain" })),
+    ...SLIDES.map((s): Slide => ({ eyebrow: s.eyebrow, title: s.title, offer: startingPrice(s.priceOf ?? s.category), text: s.text, image: `/images/${s.image}.webp`, href: s.href ?? `/categories/${s.category}`, tint: s.tint, dark: s.dark })),
+  ];
+
+  const wished = products.all.filter((p) => saved.has(p.id));
+  const best = products.all.filter((p) => p.isBestseller);
+  // One or two saved items leave the row mostly empty, so bestsellers fill the rest of it.
+  const fewSaved = wished.length > 0 && wished.length < 6;
+  const firstName = user?.name.trim().split(/\s+/)[0];
+
   return (
-    <>
-      {/* 1. Hero */}
-      <section className="hero">
-        <div className="container hero__grid">
-          <div>
-            {hero?.eyebrow ? <span className="eyebrow">{hero.eyebrow}</span> : null}
-            <h1 className="h1">{hero?.title ?? "Make your brand tangible"}</h1>
-            <p className="lead">{hero?.subtitle ?? "Business cards, packaging, T-shirts and corporate gifts for your business. Upload your own design, or let our designers make one."}</p>
-            <div className="hero__ctas">
-              <Link href={hero?.ctaHref ?? "/products"} className="btn btn--primary btn--lg">{hero?.ctaLabel ?? "Explore Products"}</Link>
-              <Link href="/bulk-orders" className="btn btn--outline btn--lg">Get a Bulk Quote</Link>
-            </div>
-            <p className="hero__note">Design help from the Avora Brands team · Artwork checked before printing · Pay securely with Razorpay</p>
-          </div>
-          <div className="hero__visual">
-            <figure><Image src={hero?.image ?? "/images/img-hero.webp"} alt="Avora branded stationery, packaging and merchandise" fill priority sizes="(max-width: 900px) 100vw, 45vw" /><figcaption>Brand stationery & merch</figcaption></figure>
-            <figure><Image src="/images/cat-packaging.webp" alt="Custom printed packaging boxes, bags and labels" fill priority sizes="(max-width: 900px) 40vw, 20vw" /><figcaption>Custom packaging</figcaption></figure>
-            <figure><Image src="/images/disc-corporate-gifts.webp" alt="Branded corporate gift set" fill sizes="(max-width: 900px) 40vw, 20vw" /><figcaption>Corporate gifts</figcaption></figure>
-          </div>
-        </div>
-      </section>
+    <div className="home">
+      <h1 className="sr-only">Avora Print: business cards, packaging, T-shirts and corporate gifts, printed for your business</h1>
+      <div className="container"><BannerSlider slides={slides} /></div>
 
-      {/* 2. Shop by category */}
-      <section className="section" aria-labelledby="cats-h">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 id="cats-h" className="h2">Shop by category</h2>
-            </div>
-            <Link href="/categories" className="arrow-link">All categories</Link>
-          </div>
-          <div className="grid grid--4">
-            {CATS.map((c) => (
-              <Link key={c.title} href={c.href} className="cat-card">
-                <div className="cat-card__img"><Image src={`/images/${c.img}.webp`} alt={`${c.title} printing`} fill sizes="(max-width: 860px) 50vw, 25vw" /></div>
-                <div className="cat-card__body">
-                  <h3>{c.title}</h3>
-                  <p>{c.text}</p>
-                  <span className="arrow-link">Shop now</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {wished.length > 0 && (
+        <Row
+          id="wish-h"
+          title={firstName ? `${firstName}, still looking for these?` : "Still looking for these?"}
+          note={fewSaved ? "From your wishlist, plus our bestsellers" : "Saved in your wishlist"}
+          href="/wishlist"
+          items={fewSaved ? [...wished, ...best.filter((p) => !saved.has(p.id))] : wished}
+          tinted
+        />
+      )}
+      {!fewSaved && <Row id="best-h" title="Bestsellers" href="/products?sort=bestselling" items={best} tinted={!wished.length} />}
 
-      {/* 3. Bestsellers */}
-      <section className="section section--alt" aria-labelledby="best-h">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 id="best-h" className="h2">Bestsellers</h2>
-            </div>
-            <Link href="/products?sort=bestselling" className="arrow-link">View all bestsellers</Link>
-          </div>
-          <div className="grid grid--4">
-            {best.items.map((p) => <ProductCard key={p.id} p={p} saved={saved.has(p.id)} />)}
-          </div>
-        </div>
-      </section>
+      {ROWS.map((r) => <Row key={r.category} id={`row-${r.category}`} title={r.title} href={`/categories/${r.category}`} items={inCategory(r.category).slice(0, 12)} />)}
 
-      {/* 4. Shop by business needs */}
-      <section className="section" aria-labelledby="needs-h">
+      {/* Shop by type of business */}
+      <section className="shelf shelf--tinted" aria-labelledby="needs-h">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 id="needs-h" className="h2">Printing by type of business</h2>
-              <p className="lead">Product ideas for restaurants, shops, offices, startups and more.</p>
+          <div className="shelf__box">
+            <div className="shelf__head">
+              <div><h2 id="needs-h">Printing by type of business</h2></div>
+              <Link href="/business-solutions" className="arrow-link">View all</Link>
             </div>
-            <Link href="/business-solutions" className="arrow-link">All business solutions</Link>
-          </div>
-          <div className="grid grid--5">
-            {needs.map((s) => (
-              <Link key={s.slug} href={`/business-solutions/${s.slug}`} className="cat-card">
-                <div className="cat-card__img" style={{ aspectRatio: "1/1" }}><Image src={s.image} alt="" fill sizes="(max-width: 860px) 50vw, 20vw" /></div>
-                <div className="cat-card__body"><h3 style={{ fontSize: 15.5 }}>{NEEDS_LABEL[s.slug] ?? s.shortName}</h3><p className="xs">{s.summary}</p></div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Business printing solutions */}
-      <section className="section section--alt" aria-labelledby="biz-h">
-        <div className="container">
-          <div className="split">
-            <div>
-              <h2 id="biz-h" className="h2">All your business printing from one place</h2>
-              <p className="lead mt-16">Stationery, packaging, flyers, employee kits, merchandise and signage, designed and printed by one team, so you don&apos;t have to manage five different vendors.</p>
-              <ul className="check-list">
-                <li>One point of contact for every printed touchpoint</li>
-                <li>Design help from Avora Brands&apos; in-house creative team</li>
-                <li>Quotations for bulk, recurring and multi-location orders</li>
-                <li>GST invoices for business purchases</li>
-              </ul>
-              <div className="row mt-24">
-                <Link href="/bulk-orders" className="btn btn--primary">Get a Business Quote</Link>
-                <Link href="/business-solutions" className="btn btn--outline">Explore solutions</Link>
-              </div>
-            </div>
-            <div className="tile-grid" style={{ gridTemplateColumns: "1fr 1fr" }}>
-              {[
-                ["Business stationery", "/categories/business-stationery", "disc-business-stationery"],
-                ["Packaging", "/categories/packaging-labels", "pop-packaging"],
-                ["Marketing materials", "/categories/marketing-promotions", "cat-marketing"],
-                ["Employee welcome kits", "/categories/welcome-kits", "disc-corporate-gifts"],
-                ["Promotional merchandise", "/categories/apparel-merchandise", "promo-team-apparel"],
-                ["Signage", "/categories/signage-displays", "pop-marketing-signs"],
-              ].map(([t, h, i]) => (
-                <Link key={t} href={h} className="tile"><Image src={`/images/${i}.webp`} alt="" fill sizes="(max-width: 900px) 50vw, 22vw" /><span className="tile__label">{t}<span aria-hidden>→</span></span></Link>
+            <Rail label="Printing by type of business">
+              {needs.map((s) => (
+                <Link key={s.slug} href={`/business-solutions/${s.slug}`} className="deal">
+                  <span className="deal__img"><Image src={s.image} alt="" fill sizes="(max-width: 760px) 42vw, 220px" /></span>
+                  <strong className="deal__price">{NEEDS_LABEL[s.slug] ?? s.shortName}</strong>
+                </Link>
               ))}
-            </div>
+            </Rail>
           </div>
         </div>
       </section>
 
-      {/* 6. Packaging showcase */}
-      <section className="section" aria-labelledby="pack-h">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 id="pack-h" className="h2">Custom packaging</h2>
-              <p className="lead">Boxes, bags, labels and stickers printed with your logo, from a first sample to repeat orders.</p>
-            </div>
-            <Link href="/categories/packaging-labels" className="arrow-link">Explore packaging</Link>
-          </div>
-          <div className="tile-grid">
-            <Link href="/categories/rigid-boxes" className="tile tile--tall"><Image src="/images/about-cta.webp" alt="Navy rigid box with foil logo" fill sizes="(max-width: 860px) 50vw, 33vw" style={{ objectPosition: "74% 50%" }} /><span className="tile__label">Rigid boxes<span aria-hidden>→</span></span></Link>
-            <Link href="/categories/shipping-boxes" className="tile"><Image src="/images/cat-labels.webp" alt="Branded shipping boxes and labels" fill sizes="(max-width: 860px) 50vw, 33vw" /><span className="tile__label">Shipping boxes<span aria-hidden>→</span></span></Link>
-            <Link href="/categories/paper-bags" className="tile"><Image src="/images/pc-kraft-bags.webp" alt="Kraft paper bags with logo" fill sizes="(max-width: 860px) 50vw, 33vw" /><span className="tile__label">Paper bags<span aria-hidden>→</span></span></Link>
-            <Link href="/categories/product-labels" className="tile"><Image src="/images/pc-circle-labels.webp" alt="Round product labels on jars" fill sizes="(max-width: 860px) 50vw, 33vw" /><span className="tile__label">Product labels<span aria-hidden>→</span></span></Link>
-            <Link href="/categories/thank-you-cards" className="tile"><Image src="/images/cat-packaging.webp" alt="Packaging set with thank-you cards and tags" fill sizes="(max-width: 860px) 50vw, 33vw" /><span className="tile__label">Thank-you cards<span aria-hidden>→</span></span></Link>
-            <Link href="/categories/pouches" className="tile"><Image src="/images/labels-packaging.webp" alt="Printed pouches and cartons" fill sizes="(max-width: 860px) 50vw, 33vw" /><span className="tile__label">Pouches<span aria-hidden>→</span></span></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Corporate gifting */}
-      <section className="section section--alt" aria-labelledby="gift-h">
-        <div className="container split split--rev">
-          <div>
-            <h2 id="gift-h" className="h2">Corporate gifts</h2>
-            <p className="lead mt-16">Welcome kits, branded bottles, notebooks, T-shirts, festive hampers and custom packaging, curated and branded for employees, clients and events.</p>
-            <ul className="check-list">
-              <li>Curated kits to suit your budget per recipient</li>
-              <li>Branded packaging and personalised notes</li>
-              <li>Quotations for teams of every size</li>
-            </ul>
-            <div className="row mt-24">
-              <Link href="/corporate-gifting" className="btn btn--primary">Explore Corporate Gifts</Link>
-              <Link href="/bulk-orders?category=Corporate%20Gifts" className="btn btn--outline">Request a quote</Link>
-            </div>
-          </div>
-          <div className="tile-grid" style={{ gridTemplateColumns: "1fr 1fr" }}>
-            <Link href="/categories/gift-hampers" className="tile"><Image src="/images/hamper-employees.webp" alt="Festive employee gift hampers" fill sizes="(max-width: 900px) 50vw, 22vw" /><span className="tile__label">Gift hampers</span></Link>
-            <Link href="/categories/welcome-kits" className="tile"><Image src="/images/disc-corporate-gifts.webp" alt="Employee welcome kit" fill sizes="(max-width: 900px) 50vw, 22vw" /><span className="tile__label">Welcome kits</span></Link>
-            <Link href="/categories/water-bottles" className="tile"><Image src="/images/disc-drinkware.webp" alt="Branded bottles and mugs" fill sizes="(max-width: 900px) 50vw, 22vw" /><span className="tile__label">Bottles & mugs</span></Link>
-            <Link href="/categories/corporate-notebooks" className="tile"><Image src="/images/cat-corporate-gifts.webp" alt="Branded notebooks and gifts" fill sizes="(max-width: 900px) 50vw, 22vw" /><span className="tile__label">Notebooks & sets</span></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. How it works */}
+      {/* How it works */}
       <section className="section" aria-labelledby="how-h">
         <div className="container">
           <div className="section-head"><div><h2 id="how-h" className="h2">How ordering works</h2></div></div>
@@ -231,24 +156,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 9. Why choose */}
-      <section className="section section--alt" aria-labelledby="why-h">
-        <div className="container">
-          <div className="section-head"><div><h2 id="why-h" className="h2">Why order from Avora Print</h2></div></div>
-          <div className="grid grid--4">
-            {[
-              [<PaletteIcon key="i" />, "Designers on our own team", "No print-ready file? The Avora Brands creative team can design it or fix it for you."],
-              [<SparkIcon key="i" />, "Artwork checked before printing", "We look at every file before it goes to print, and send a proof when something needs your approval."],
-              [<BoxIcon key="i" />, "Small and bulk orders", "Low minimums on many products, and quotations for bulk or repeat orders."],
-              [<ShieldIcon key="i" />, "Secure payments", "Pay with Razorpay. We never see or store your card details."],
-            ].map(([icon, t, d], i) => (
-              <div key={i} className="feature"><div className="feature__icon">{icon}</div><h3>{t}</h3><p>{d}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Reviews, only genuine, approved reviews from orders */}
+      {/* Reviews, only genuine, approved reviews from orders */}
       {reviews.length > 0 && (
         <section className="section" aria-labelledby="rev-h">
           <div className="container">
@@ -267,7 +175,7 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 11. FAQs */}
+      {/* FAQs */}
       <section className="section" aria-labelledby="faq-h">
         <div className="container split" style={{ alignItems: "start" }}>
           <div>
@@ -297,6 +205,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

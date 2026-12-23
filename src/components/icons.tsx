@@ -8,6 +8,7 @@ export const UserIcon = (p: P) => (<svg {...base(p)}><circle cx="12" cy="8" r="4
 export const HeartIcon = (p: P) => (<svg {...base(p)}><path d="M12 20s-7-4.5-9-9.5C1.7 7 4 4 7.2 4c2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3C20 4 22.3 7 21 10.5 19 15.5 12 20 12 20Z" /></svg>);
 export const CartIcon = (p: P) => (<svg {...base(p)}><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" /><circle cx="10" cy="20.5" r="1.2" /><circle cx="17" cy="20.5" r="1.2" /></svg>);
 export const MenuIcon = (p: P) => (<svg {...base(p)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
+export const ChevronIcon = (p: P) => (<svg {...base(p)}><path d="m9 5 7 7-7 7" /></svg>);
 export const CloseIcon = (p: P) => (<svg {...base(p)}><path d="M6 6l12 12M18 6 6 18" /></svg>);
 export const UploadIcon = (p: P) => (<svg {...base(p)}><path d="M12 16V4m0 0-4 4m4-4 4 4" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>);
 export const FileIcon = (p: P) => (<svg {...base(p)}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5" /></svg>);

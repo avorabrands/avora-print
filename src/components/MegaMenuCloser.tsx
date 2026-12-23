@@ -9,15 +9,15 @@ import { useEffect } from "react";
 export function MegaMenuCloser() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.(".mega a");
-      const item = link?.closest<HTMLElement>(".nav__item");
+      const link = (e.target as Element | null)?.closest?.(".mega a, .hmenu__panel a");
+      const item = link?.closest<HTMLElement>(".nav__item, .hmenu");
       if (!item) return;
       item.dataset.closed = "true";
       (document.activeElement as HTMLElement | null)?.blur?.();
       const reopen = () => { delete item.dataset.closed; };
       item.addEventListener("mouseleave", reopen, { once: true });
       // Touch screens may never send mouseleave: allow reopening on the next tap on its tab.
-      item.querySelector(".nav__link")?.addEventListener("pointerdown", reopen, { once: true });
+      item.querySelector(".nav__link, .hmenu__btn")?.addEventListener("pointerdown", reopen, { once: true });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

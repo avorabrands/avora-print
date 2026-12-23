@@ -92,7 +92,7 @@ export function CheckoutClient({ user, saved, methods, initial, mode }: {
       key: r.razorpay.key, order_id: r.razorpay.orderId, amount: r.razorpay.amount, currency: "INR",
       name: "Avora Print", description: `Order ${r.orderNumber}`,
       prefill: { name: r.razorpay.name, email: r.razorpay.email, contact: r.razorpay.contact },
-      theme: { color: "#0B68AB" },
+      theme: { color: "#2563EB" },
       handler: async (resp: Record<string, string>) => {
         setPayMsg("Confirming your payment…");
         const res = await fetch("/api/payments/razorpay/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ orderNumber: r.orderNumber, ...resp }) });

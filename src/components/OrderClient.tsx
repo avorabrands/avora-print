@@ -61,7 +61,7 @@ export function PayNow({ orderNumber, email, mode }: { orderNumber: string; emai
     if (r.mode !== "razorpay" || !window.Razorpay) return setMsg("Payment window couldn't load. Please refresh and try again.");
     const rz = new window.Razorpay({
       key: r.razorpay.key, order_id: r.razorpay.orderId, amount: r.razorpay.amount, currency: "INR", name: "Avora Print", description: `Order ${orderNumber}`,
-      prefill: { name: r.razorpay.name, email: r.razorpay.email, contact: r.razorpay.contact }, theme: { color: "#0B68AB" },
+      prefill: { name: r.razorpay.name, email: r.razorpay.email, contact: r.razorpay.contact }, theme: { color: "#2563EB" },
       handler: async (resp: Record<string, string>) => {
         setMsg("Confirming your payment…");
         await fetch("/api/payments/razorpay/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ orderNumber, ...resp }) });
