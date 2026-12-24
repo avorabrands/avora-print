@@ -15,7 +15,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
       <div className="split" style={{ alignItems: "start", padding: "16px 0 72px" }}>
         <div className="stack">
           <h1 className="h1" style={{ fontSize: "clamp(30px,4vw,46px)" }}>Talk to the Avora team</h1>
-          <p className="lead">Questions about a product, an order, or your artwork? We&apos;re happy to help.</p>
+          <p className="lead">Call, message or email us.</p>
           <ul className="stack" style={{ listStyle: "none", gap: 14 }}>
             <li className="row" style={{ gap: 12 }}><PhoneIcon /><a className="link" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>
             <li className="row" style={{ gap: 12 }}><WhatsAppIcon size={22} /><a className="link" href={whatsappLink(contact.whatsapp, "Hi Avora Print, I have a question.")} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li>

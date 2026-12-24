@@ -76,7 +76,7 @@ export async function Listing({ base, sp, categoryIds, searchPlaceholder, emptyH
           <div className="empty">
             <SearchIcon size={40} />
             <h2>No products match.</h2>
-            <p>{emptyHint ?? "Try removing a filter or searching for something broader. Need something specific? Our team can source and print custom requirements."}</p>
+            <p>{emptyHint ?? "Try removing a filter or searching for something else."}</p>
             <div className="row" style={{ justifyContent: "center" }}>
               <Link href={base} className="btn btn--outline">Clear filters</Link>
               <Link href="/bulk-orders" className="btn btn--primary">Request custom quote</Link>

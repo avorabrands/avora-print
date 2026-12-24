@@ -13,8 +13,8 @@ export async function Footer() {
       <section className="newsletter" aria-labelledby="nl-title">
         <div className="container newsletter__inner">
           <div>
-            <h2 id="nl-title" className="h3">Print ideas, new products and genuine offers.</h2>
-            <p className="muted mt-8">Occasional emails from Avora Print. No spam. Unsubscribe any time.</p>
+            <h2 id="nl-title" className="h3">Get new products and offers by email</h2>
+            <p className="muted mt-8">Unsubscribe any time.</p>
           </div>
           <NewsletterForm />
         </div>
@@ -24,7 +24,7 @@ export async function Footer() {
           <div className="footer__brand">
             <Logo />
             <p className="muted small mt-16" style={{ maxWidth: 340 }}>
-              Make Your Brand Tangible. Premium printing, packaging and merchandise from Avora Brands, with in-house design support.
+              Make Your Brand Tangible.
             </p>
             <ul className="mt-16 small" style={{ gap: 10 }}>
               <li className="row" style={{ gap: 8 }}><PhoneIcon size={16} /><a href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a></li>

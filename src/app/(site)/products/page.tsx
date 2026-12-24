@@ -17,7 +17,6 @@ export default async function AllProducts({ searchParams }: { searchParams: Prom
     <div className="container">
       <Breadcrumbs items={[{ name: "All Products", href: "/products" }]} />
       <h1 className="h2">All Products</h1>
-      <p className="lead mt-8">Customise online with instant pricing, or request a quotation for made-to-order items.</p>
       <nav className="subnav" aria-label="Categories">
         {tree.map((t) => (
           <Link key={t.id} href={`/categories/${t.slug}`} className="chip">{t.image && <Image src={t.image} alt="" width={28} height={28} />}{t.name}</Link>

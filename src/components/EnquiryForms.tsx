@@ -62,7 +62,7 @@ function BulkFormInner({ categories, product, category, kind, source, reset }: {
       <div className="field"><span className="label">Logo / artwork / reference files <span className="muted">(optional)</span></span><Uploader value={files} onChange={setFiles} purpose="enquiry" label="Upload logo or reference files" /></div>
       <Field s={s} name="message" label="Anything else?" req={false} as="textarea" />
       <SubmitButton className="btn btn--primary btn--lg" pendingText="Sending request…">Request a quotation</SubmitButton>
-      <p className="small muted">We reply during working hours. Your details are used only to respond to this request.</p>
+      <p className="small muted">We use your details only to reply.</p>
     </form>
   );
 }

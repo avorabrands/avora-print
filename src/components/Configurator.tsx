@@ -135,7 +135,7 @@ export function Configurator({ product: p, shipping, uploads, whatsapp, saved, e
             </div>
           )}
         </div>
-        <p id="qty-hint" className="hint mt-8">{tierHint ?? (quoteOnly ? "Need a different quantity? Enter it above and we'll quote for it." : "Bigger quantity? Unit price drops automatically at higher tiers.")}</p>
+        <p id="qty-hint" className="hint mt-8">{tierHint ?? (quoteOnly ? "Need another quantity? Enter it above." : "Lower unit price on bigger quantities.")}</p>
       </div>
 
       {quoteOnly ? (
@@ -153,8 +153,8 @@ export function Configurator({ product: p, shipping, uploads, whatsapp, saved, e
               </div>
               <div className="mt-16">
                 {mode === "upload" && <Uploader value={files} onChange={setFiles} maxSizeMb={uploads.maxSizeMb} allowed={uploads.allowed} />}
-                {mode === "later" && <p className="alert alert--info small">You can upload artwork from <strong>My Account → Orders</strong> after checkout. Production starts once your file is approved.</p>}
-                {mode === "design-service" && <p className="alert alert--info small">Our designers will contact you after you order to collect your logo, text and references. Design charges, if any, are confirmed with you before work begins. You approve the proof before printing.</p>}
+                {mode === "later" && <p className="alert alert--info small">Upload it later from <strong>My Account → Orders</strong>.</p>}
+                {mode === "design-service" && <p className="alert alert--info small">Our designer will contact you after you order. Any design charge is confirmed with you first.</p>}
               </div>
               <label htmlFor="notes" className="label small mt-16" style={{ display: "block", fontWeight: 600 }}>Notes for our team <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label>
               <textarea id="notes" className="textarea mt-8" style={{ minHeight: 70 }} maxLength={1000} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="E.g. size split for T-shirts, names for cards, Pantone references…" />
@@ -171,7 +171,7 @@ export function Configurator({ product: p, shipping, uploads, whatsapp, saved, e
                 <div className="price-row"><span>GST ({price.gstRate}%)</span><span>{inr(price.tax)}</span></div>
                 <div className="price-row"><span>Delivery</span><span>{deliveryFee === null ? "Calculated at checkout" : deliveryFee === 0 ? "Free (standard)" : `${inr(deliveryFee)} (standard)`}</span></div>
                 <div className="price-row price-row--total"><span>Estimated total</span><span>{inr(price.total + (deliveryFee ?? 0))}</span></div>
-                <p className="xs muted mt-8">Final total confirmed at checkout based on delivery method and any coupon.</p>
+                <p className="xs muted mt-8">Final total shown at checkout.</p>
               </>
             ) : (
               <p className="err">{price.error}</p>
@@ -221,7 +221,7 @@ function QuoteForm({ p, sel, qty, labels, uploads, user, whatsapp, waText }: { p
     <form action={action} className="form mt-24 card card--pad" noValidate>
       <div>
         <h3 className="h4">Request a quotation</h3>
-        <p className="small muted mt-8">This product is made to your specification, so we price it individually. Share your details and we&apos;ll send a quotation for the options selected above.</p>
+        <p className="small muted mt-8">Share your details and we&apos;ll send a price for these options.</p>
       </div>
       <SpamGuard />
       <input type="hidden" name="productSlug" value={p.slug} />

@@ -145,10 +145,10 @@ export default async function Home() {
           <div className="section-head"><div><h2 id="how-h" className="h2">How ordering works</h2></div></div>
           <ol className="steps" style={{ listStyle: "none" }}>
             {[
-              ["01", "Choose Your Product", "Browse categories or search, then pick the options that fit: size, material, finish and quantity."],
-              ["02", "Customise Your Design", "Upload print-ready artwork, or ask our in-house designers to create or refine it for you."],
-              ["03", "Approve Your Artwork", "Our team reviews every file. When a proof is needed, you approve it before anything is printed."],
-              ["04", "We Print and Deliver", "Your order moves through production and quality checks, then ships with tracking."],
+              ["01", "Choose Your Product", "Pick the size, material and quantity."],
+              ["02", "Customise Your Design", "Upload your file, or ask us to design it."],
+              ["03", "Approve Your Artwork", "We check your file before printing."],
+              ["04", "We Print and Deliver", "Shipped to you with tracking."],
             ].map(([n, t, d]) => (
               <li key={n} className="step"><span className="step__num">{n}</span><h3>{t}</h3><p>{d}</p></li>
             ))}
@@ -180,7 +180,6 @@ export default async function Home() {
         <div className="container split" style={{ alignItems: "start" }}>
           <div>
             <h2 id="faq-h" className="h2">Common questions</h2>
-            <p className="lead mt-16">Can&apos;t find your answer? Message us on WhatsApp and a person from our team will reply.</p>
             <div className="row mt-24"><Link href="/faq" className="btn btn--outline">All FAQs</Link><Link href="/contact" className="btn btn--ghost">Contact us</Link></div>
           </div>
           <div className="faq">
@@ -196,7 +195,7 @@ export default async function Home() {
           <div className="cta-band">
             <div>
               <h2 className="h2">Have a bigger requirement?</h2>
-              <p>Tell us what you need (products, quantities and timelines) and we&apos;ll send a customised quotation.</p>
+              <p>Tell us what you need and we&apos;ll send a quote.</p>
             </div>
             <div className="cta-band__actions">
               <Link href="/bulk-orders" className="btn btn--primary btn--lg">Get a Bulk Quote</Link>

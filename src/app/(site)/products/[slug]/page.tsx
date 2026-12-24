@@ -110,9 +110,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
             user={user ? { name: user.name, email: user.email, phone: user.phone } : null}
           />
           <ul className="check-list small" style={{ marginTop: 28 }}>
-            <li><span><strong>Artwork checked by our team</strong> before printing. Proof shared when changes are needed.</span></li>
-            <li><span><strong>Secure payments</strong> via Razorpay: UPI, cards, net banking.</span></li>
-            <li><span><strong>GST invoice</strong> available. Add your GSTIN at checkout.</span></li>
+            <li><span>Artwork checked before printing</span></li>
+            <li><span>Secure payment: UPI, cards, net banking</span></li>
+            <li><span>GST invoice available</span></li>
           </ul>
         </div>
       </div>
@@ -123,32 +123,25 @@ export default async function ProductPage({ params, searchParams }: Props) {
           <p className="prose mt-16">{p.description}</p>
           <h2 className="h3 mt-32">Specifications</h2>
           <table className="spec-table mt-16"><tbody>{specRows.map((s) => <tr key={s.label}><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}</tbody></table>
-          {p.options.length > 0 && (
-            <>
-              <h2 className="h3 mt-32">Customisation options</h2>
-              <table className="spec-table mt-16"><tbody>{p.options.map((o) => <tr key={o.key}><th scope="row">{o.label}</th><td>{o.choices.map((c) => c.label).join(" · ")}</td></tr>)}</tbody></table>
-            </>
-          )}
         </section>
         <section aria-labelledby="artwork-guide" className="stack stack--lg">
           <div className="card card--pad" id="artwork-guide-box">
             <h2 id="artwork-guide" className="h4 row"><PaletteIcon size={20} /> Artwork requirements</h2>
             <ul className="check-list small">
               <li>Accepted files: {settings.uploads.allowed.map((a) => a.toUpperCase()).join(", ")}. Max {settings.uploads.maxSizeMb} MB each.</li>
-              <li>Print-ready PDF preferred, in CMYK, with 3 mm bleed on all sides.</li>
-              <li>Images at 300 DPI at final size; keep text 3 mm inside the trim.</li>
-              <li>Convert fonts to outlines, or embed them in your PDF.</li>
-              <li>No artwork? Choose “Design it for me” and our designers will help.</li>
+              <li>PDF preferred: CMYK, 300 DPI, 3 mm bleed.</li>
+              <li>Keep text 3 mm inside the edge and outline your fonts.</li>
+              <li>No artwork? Choose “Design it for me”.</li>
             </ul>
           </div>
           <div className="card card--pad">
             <h2 className="h4 row"><TruckIcon size={20} /> Delivery</h2>
-            <p className="small muted mt-8">Made to order and shipped to serviceable pincodes across India. {p.productionTime ? `Estimated production: ${p.productionTime}.` : "Production begins after payment and artwork approval."} Delivery options and charges are shown at checkout{standard?.freeAbove ? `; standard delivery is free above ${inr(standard.freeAbove)}` : ""}.</p>
+            <p className="small muted mt-8">{p.productionTime ? `Estimated production: ${p.productionTime}.` : "Production starts after payment and artwork approval."}{standard?.freeAbove ? ` Free standard delivery above ${inr(standard.freeAbove)}.` : ""}</p>
             <Link href="/shipping-policy" className="arrow-link mt-8">Shipping policy</Link>
           </div>
           <div className="card card--pad">
             <h2 className="h4 row"><ShieldIcon size={20} /> Replacements</h2>
-            <p className="small muted mt-8">Damaged in transit or different from your approved proof? Tell us within 48 hours of delivery with photos and we&apos;ll make it right.</p>
+            <p className="small muted mt-8">Damaged or different from your proof? Send us photos within 48 hours of delivery.</p>
             <Link href="/return-policy" className="arrow-link mt-8">Return & replacement policy</Link>
           </div>
         </section>

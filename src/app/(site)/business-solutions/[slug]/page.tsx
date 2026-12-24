@@ -38,8 +38,8 @@ export default async function Solution({ params }: P) {
         <div className="cat-banner__img"><Image src={s.image} alt={s.name} fill priority sizes="(max-width: 900px) 100vw, 45vw" /></div>
       </section>
       <section className="section">
-        <div className="container"><p className="lead" style={{ maxWidth: 820 }}>{c.intro}</p>
-          <div className="grid grid--3" style={{ marginTop: 32 }}>
+        <div className="container">
+          <div className="grid grid--3">
             {c.useCases.map((u) => (
               <article key={u.title} className="card" style={{ overflow: "hidden" }}>
                 {u.image && <div style={{ position: "relative", aspectRatio: "4/3" }}><Image src={u.image} alt="" fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectFit: "cover" }} /></div>}

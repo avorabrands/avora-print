@@ -20,7 +20,7 @@ export default async function CartPage() {
         <div className="empty">
           <CartIcon size={48} />
           <h1>Your cart is empty</h1>
-          <p>Browse business cards, packaging, apparel, gifts and more, then come back here to check out.</p>
+          <p>Add something you like to get started.</p>
           <div className="row" style={{ gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
             <Link className="btn btn--primary" href="/products">Explore products</Link>
             <Link className="btn btn--outline" href="/bulk-orders">Get a bulk quote</Link>
@@ -32,7 +32,7 @@ export default async function CartPage() {
   return (
     <div className="container">
       <h1 className="h2" style={{ margin: "32px 0 4px" }}>Your cart</h1>
-      <p className="muted">{lines.length} item{lines.length > 1 ? "s" : ""} · prices are recalculated on the server at checkout.</p>
+      <p className="muted">{lines.length} item{lines.length > 1 ? "s" : ""}</p>
       <div className="cart-layout">
         <section aria-label="Cart items">
           {lines.map((l) => (
@@ -64,10 +64,10 @@ export default async function CartPage() {
             {blocked && <div className="alert alert--warn small" style={{ marginTop: 12 }}>Fix the highlighted items before checking out.</div>}
             {blocked ? <button className="btn btn--primary btn--block btn--lg" disabled style={{ marginTop: 16 }}>Proceed to checkout</button>
               : <Link className="btn btn--primary btn--block btn--lg" href={user ? "/checkout" : "/login?next=/checkout&reason=checkout"} style={{ marginTop: 16 }}>{user ? "Proceed to checkout" : "Log in to checkout"}</Link>}
-            {!blocked && !user && <p className="small muted center" style={{ marginTop: 8 }}>New here? You can create an account in a minute. Your cart and uploaded artwork are kept.</p>}
+            {!blocked && !user && <p className="small muted center" style={{ marginTop: 8 }}>Your cart is kept when you log in.</p>}
           </Totals>
-          <p className="small muted row" style={{ gap: 8 }}><ShieldIcon size={18} /> Payments are processed securely by Razorpay. We never see or store your card details.</p>
-          <p className="small muted">Delivery fee shown for the default method; you can change it at checkout.</p>
+          <p className="small muted row" style={{ gap: 8 }}><ShieldIcon size={18} /> Secure payment by Razorpay</p>
+          <p className="small muted">You can change the delivery method at checkout.</p>
         </aside>
       </div>
     </div>

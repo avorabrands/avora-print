@@ -16,7 +16,7 @@ export default async function Faq() {
     <div className="container" style={{ paddingBottom: 72 }}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: rows.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />
       <Breadcrumbs items={[{ name: "Help Center", href: "/faq" }]} />
-      <div className="section-head" style={{ marginTop: 16 }}><h1 className="h1" style={{ fontSize: "clamp(30px,4vw,46px)" }}>Help Center</h1><p className="lead">Quick answers about ordering, artwork, payment and delivery.</p></div>
+      <div className="section-head" style={{ marginTop: 16 }}><h1 className="h1" style={{ fontSize: "clamp(30px,4vw,46px)" }}>Help Center</h1></div>
       <nav className="row" style={{ gap: 8, flexWrap: "wrap", marginBottom: 24 }} aria-label="FAQ topics">{topics.map((t) => <a key={t} className="chip" href={`#${t.toLowerCase()}`}>{t}</a>)}</nav>
       {topics.map((t) => (
         <section key={t} id={t.toLowerCase()} style={{ marginBottom: 32, scrollMarginTop: 140 }}>

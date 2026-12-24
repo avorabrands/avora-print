@@ -236,7 +236,7 @@ export function CheckoutClient({ user, saved, methods, initial, mode }: {
                   </label>
                 ))}
               </div>
-              <p className="small muted">Dispatch happens after your artwork is approved. Delivery times depend on the product, quantity and courier serviceability at your pincode.</p>
+              <p className="small muted">We dispatch after your artwork is approved.</p>
               <div className="field">
                 <label htmlFor="notes">Order notes <span className="muted">(optional)</span></label>
                 <textarea id="notes" className="textarea" value={notes} maxLength={1000} onChange={(e) => setNotes(e.target.value)} placeholder="Delivery instructions, deadlines, anything we should know." />
@@ -273,8 +273,8 @@ export function CheckoutClient({ user, saved, methods, initial, mode }: {
                 </div>
               )}
               {mode === "payment-link" && !paying && <p className="small muted">Online payment isn&apos;t enabled yet. We&apos;ll confirm your order and send a secure payment link by email/WhatsApp.</p>}
-              <p className="small muted row" style={{ gap: 8 }}><ShieldIcon size={18} /> Card, UPI and netbanking payments are handled by Razorpay. Avora never stores card details.</p>
-              <p className="small muted">By placing this order you agree to our <Link className="link" href="/terms">Terms</Link> and <Link className="link" href="/return-policy">Return &amp; Replacement Policy</Link>.</p>
+              <p className="small muted row" style={{ gap: 8 }}><ShieldIcon size={18} /> Secure payment by Razorpay</p>
+              <p className="small muted">By ordering you agree to our <Link className="link" href="/terms">Terms</Link> and <Link className="link" href="/return-policy">Return &amp; Replacement Policy</Link>.</p>
               {!paying && <button type="button" className="btn btn--ghost" onClick={() => setStep(2)}>Back</button>}
             </div>
           )}

@@ -18,7 +18,7 @@ export default async function Offers() {
       <Breadcrumbs items={[{ name: "Offers", href: "/offers" }]} />
       <h1 className="h1" style={{ fontSize: "clamp(30px,4vw,46px)", margin: "16px 0 24px" }}>Offers</h1>
       {live.length === 0 ? (
-        <div className="empty"><h2>No public offers right now</h2><p>We&apos;ll list active coupon codes here when they&apos;re available. For large orders, request a bulk quotation for volume pricing.</p><Link className="btn btn--primary" href="/bulk-orders">Get a bulk quote</Link></div>
+        <div className="empty"><h2>No offers right now</h2><p>Ordering a large quantity? Ask us for a quote.</p><Link className="btn btn--primary" href="/bulk-orders">Get a bulk quote</Link></div>
       ) : (
         <div className="grid grid--3">{live.map((c) => (
           <div key={c.id} className="card card--pad stack" style={{ gap: 6 }}>
