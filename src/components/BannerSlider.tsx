@@ -56,7 +56,7 @@ export function BannerSlider({ slides }: { slides: Slide[] }) {
               {s.text && <span>{s.text}</span>}
               <span className="banner__cta">{s.cta ?? "Shop now"}</span>
             </div>
-            <div className="banner__img"><Image src={s.image} alt="" fill loading={i < 3 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} style={s.fit ? { objectFit: s.fit } : undefined} sizes="(max-width: 760px) 50vw, 340px" /></div>
+            <div className="banner__img"><Image src={s.image} alt="" fill loading={i < 3 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} style={s.fit ? { objectFit: s.fit } : undefined} sizes={s.theme ? "(max-width: 480px) 92vw, 340px" : "(max-width: 760px) 50vw, 340px"} /></div>
           </Link>
         ))}
       </div>

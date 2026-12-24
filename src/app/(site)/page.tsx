@@ -26,7 +26,7 @@ const SLIDES: { category: string; eyebrow: string; title: string; text: string; 
 const CHRISTMAS_ENDS = Date.parse("2026-12-27T00:00:00+05:30");
 const christmasSlide = (): Slide[] =>
   Date.now() < CHRISTMAS_ENDS
-    ? [{ eyebrow: "Christmas gifts", title: "Merry Christmas", text: "Photo mugs, frames and more", cta: "Shop gifts", image: "/images/christmas-gifts.webp", href: "/categories/photo-gifts", tint: "#8c1c2b", dark: true, theme: "christmas" }]
+    ? [{ title: "Christmas gifts", cta: "Shop now", image: "/images/christmas-products.webp", href: "/products", tint: "linear-gradient(#00283d, #003848 26%, #014258 53%, #035b74)", dark: true, theme: "christmas" }]
     : [];
 
 /** Product rows, in order. Each lists the most popular products of one category. */
