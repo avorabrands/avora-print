@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { cartItems, carts, products, wishlist } from "@/lib/db/schema";
-import { findCart, getGuestToken } from "@/lib/cart";
+import { findCart, getCartView, getGuestToken, validateCoupon } from "@/lib/cart";
 import { calculatePrice } from "@/lib/pricing";
 import { getCurrentUser } from "@/lib/auth";
 import { ownedFileIds } from "@/lib/enquiries";
@@ -85,10 +85,15 @@ export async function updateCartArtwork(itemId: number, fileIds: string[], mode:
 }
 
 export async function applyCoupon(code: string) {
-  const cart = await findCart(true);
   const c = code.trim().toUpperCase().slice(0, 40);
   if (!c) return { ok: false, error: "Enter a coupon code." };
-  await db.update(carts).set({ couponCode: c }).where(eq(carts.id, cart!.id));
+  const { cart, totals } = await getCartView();
+  if (!cart) return { ok: false, error: "Your cart is empty." };
+  // Only save codes that work: a bad code left on the cart would block checkout.
+  const user = await getCurrentUser();
+  const v = await validateCoupon(c, totals.subtotal, user?.id ?? null);
+  if (!v.coupon) return { ok: false, error: v.error ?? "This coupon code is not valid." };
+  await db.update(carts).set({ couponCode: v.coupon.code }).where(eq(carts.id, cart.id));
   revalidatePath("/cart");
   return { ok: true };
 }

@@ -117,6 +117,7 @@ export function CheckoutClient({ user, saved, methods, initial, mode }: {
       const r = await placeOrder(payload);
       if (!r.ok) {
         setFormError(r.error);
+        if (!r.fieldErrors) setData(await quoteCheckout(methodId));
         if (r.fieldErrors) { setErrors(r.fieldErrors); const k = Object.keys(r.fieldErrors)[0] ?? ""; setStep(k.startsWith("customer") ? 0 : k.startsWith("address") || k.startsWith("billing") ? 1 : step); }
         return;
       }

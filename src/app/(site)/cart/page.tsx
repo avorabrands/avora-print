@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getCartView } from "@/lib/cart";
+import { getCartView, hasActiveCoupons } from "@/lib/cart";
 import { getCurrentUser } from "@/lib/auth";
 import { inr } from "@/lib/format";
 import { CartArtwork, CartLineControls, CouponBox, Totals } from "@/components/CartClient";
@@ -13,6 +13,7 @@ export const dynamic = "force-dynamic";
 export default async function CartPage() {
   const { lines, totals } = await getCartView();
   const user = await getCurrentUser();
+  const showCoupon = await hasActiveCoupons();
   if (!lines.length)
     return (
       <div className="container">
@@ -58,7 +59,7 @@ export default async function CartPage() {
         </section>
         <aside className="summary card card--pad stack" aria-label="Order summary">
           <h2 className="h4">Order summary</h2>
-          <CouponBox applied={totals.coupon} error={totals.couponError} />
+          {showCoupon && <CouponBox applied={totals.coupon} error={totals.couponError} />}
           <Totals t={totals}>
             {blocked && <div className="alert alert--warn small" style={{ marginTop: 12 }}>Fix the highlighted items before checking out.</div>}
             {blocked ? <button className="btn btn--primary btn--block btn--lg" disabled style={{ marginTop: 16 }}>Proceed to checkout</button>

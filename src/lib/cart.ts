@@ -1,6 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
 import { db } from "./db";
 import { cartItems, carts, coupons, files, orders, products, type Coupon } from "./db/schema";
 import { calculatePrice, round2 } from "./pricing";
@@ -132,6 +132,17 @@ export async function getCartView(shippingMethodId?: string) {
 
 function emptyTotals(method: ShippingMethod | null): CartTotals {
   return { subtotal: 0, discount: 0, tax: 0, shipping: 0, total: 0, coupon: null, freeShippingGap: null, shippingMethod: method };
+}
+
+/** True when the shop has at least one coupon customers could use, so the cart only offers the box when it is useful. */
+export async function hasActiveCoupons() {
+  const [c] = await db.select({ id: coupons.id }).from(coupons).where(and(eq(coupons.isActive, true), or(isNull(coupons.expiresAt), gt(coupons.expiresAt, new Date())))).limit(1);
+  return !!c;
+}
+
+/** Takes the coupon off a cart, for codes that have stopped working. */
+export async function clearCartCoupon(cartId: string) {
+  await db.update(carts).set({ couponCode: null }).where(eq(carts.id, cartId));
 }
 
 export async function validateCoupon(code: string, subtotal: number, userId: string | null): Promise<{ coupon?: Coupon; error?: string }> {

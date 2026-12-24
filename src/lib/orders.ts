@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { and, eq, lte, sql } from "drizzle-orm";
 import { db } from "./db";
 import { cartItems, coupons, orderEvents, orderItems, orders, payments, products, type Address } from "./db/schema";
-import { getCartView } from "./cart";
+import { clearCartCoupon, getCartView } from "./cart";
 import { sendMail, notifyTeam } from "./mail";
 import { inr, SITE_URL, statusLabel } from "./format";
 import { round2 } from "./pricing";
@@ -41,7 +41,11 @@ export async function createOrderFromCart(input: CheckoutInput) {
   const bad = view.lines.find((l) => l.error);
   if (bad) throw new UserError(`${bad.name}: ${bad.error}`);
   if (!view.totals.shippingMethod || view.totals.shippingMethod.id !== input.shippingMethodId) throw new UserError("Please choose a delivery method.");
-  if (view.totals.couponError) throw new UserError(view.totals.couponError);
+  if (view.totals.couponError) {
+    // The coupon stopped working after checkout opened. Remove it, but let the customer see the new total before paying.
+    await clearCartCoupon(view.cart.id);
+    throw new UserError(`${view.totals.couponError} We've removed it, so please check the new total and pay again.`);
+  }
   if (view.totals.total <= 0) throw new UserError("Order total must be greater than zero.");
 
   const t = view.totals;
