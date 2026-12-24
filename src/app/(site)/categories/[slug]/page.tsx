@@ -37,11 +37,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <div className="cat-banner__text">
           {parent && <span className="eyebrow">{parent.name}</span>}
           <h1 className="h2">{category.name}</h1>
-          <p className="muted">{category.description}</p>
-          <div className="row mt-8">
-            <Link href={`/bulk-orders?category=${encodeURIComponent(parent?.name ?? category.name)}`} className="btn btn--primary btn--sm">Bulk quote</Link>
-            <Link href="/design-services" className="btn btn--outline btn--sm">Need a design?</Link>
-          </div>
+          <p className="muted">{category.tagline || category.description}</p>
         </div>
         <div className="cat-banner__img">{(category.image || category.bannerImage) && <Image src={(parent ? category.image : category.bannerImage) ?? category.image!} alt={`${category.name} printed by Avora Print`} fill priority sizes="(max-width: 860px) 100vw, 50vw" />}</div>
       </section>
@@ -57,6 +53,15 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         </nav>
       )}
       <Listing base={`/categories/${category.slug}`} sp={sp} categoryIds={ids} searchPlaceholder={`Search in ${category.name}`} />
+      <section className="cta-band cta-band--end" aria-labelledby="quote-h">
+        <div>
+          <h2 id="quote-h" className="h3">Need a bulk order or a design?</h2>
+        </div>
+        <div className="cta-band__actions">
+          <Link href={`/bulk-orders?category=${encodeURIComponent(parent?.name ?? category.name)}`} className="btn btn--primary">Request a quote</Link>
+          <Link href="/design-services" className="btn btn--outline">Get design help</Link>
+        </div>
+      </section>
     </div>
   );
 }

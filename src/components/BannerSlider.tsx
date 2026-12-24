@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export type Slide = { eyebrow?: string | null; title: string; offer?: string | null; text?: string | null; cta?: string | null; image: string; href: string; tint: string; fit?: "contain"; dark?: boolean };
+export type Slide = { eyebrow?: string | null; title: string; offer?: string | null; text?: string | null; cta?: string | null; image: string; href: string; tint: string; fit?: "contain"; dark?: boolean; theme?: "christmas" };
 
 export function BannerSlider({ slides }: { slides: Slide[] }) {
   const track = useRef<HTMLDivElement>(null);
@@ -48,7 +48,7 @@ export function BannerSlider({ slides }: { slides: Slide[] }) {
     <section className="banners" aria-label="Featured" onPointerEnter={pause} onPointerLeave={resume} onFocus={pause} onBlur={resume}>
       <div className="banners__track" ref={track}>
         {slides.map((s, i) => (
-          <Link key={s.title} href={s.href} className={`banner${s.dark ? " banner--dark" : ""}`} style={{ background: s.tint }}>
+          <Link key={s.title} href={s.href} className={`banner${s.dark ? " banner--dark" : ""}${s.theme ? ` banner--${s.theme}` : ""}`} style={{ background: s.tint }}>
             <div className="banner__text">
               {s.eyebrow && <span className="banner__eyebrow">{s.eyebrow}</span>}
               <strong>{s.title}</strong>

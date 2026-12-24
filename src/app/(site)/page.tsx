@@ -22,6 +22,13 @@ const SLIDES: { category: string; eyebrow: string; title: string; text: string; 
   { category: "photo-gifts", eyebrow: "Photo gifts", title: "Put your photos on it", text: "Frames, canvas, mugs and magnets", image: "disc-photo-gifts", tint: "#dff2ec" },
 ];
 
+/** Christmas banner, shown first until the end of 26 December 2026 (India time), then hidden by itself. */
+const CHRISTMAS_ENDS = Date.parse("2026-12-27T00:00:00+05:30");
+const christmasSlide = (): Slide[] =>
+  Date.now() < CHRISTMAS_ENDS
+    ? [{ eyebrow: "Christmas gifts", title: "Merry Christmas", text: "Photo mugs, frames and more", cta: "Shop gifts", image: "/images/christmas-gifts.webp", href: "/categories/photo-gifts", tint: "#8c1c2b", dark: true, theme: "christmas" }]
+    : [];
+
 /** Product rows, in order. Each lists the most popular products of one category. */
 const ROWS: { category: string; title: string }[] = [
   { category: "business-stationery", title: "Cards and office stationery" },
@@ -90,6 +97,7 @@ export default async function Home() {
   };
 
   const slides: Slide[] = [
+    ...christmasSlide(),
     ...heroBanners.map((b): Slide => ({ eyebrow: b.eyebrow, title: b.title, text: b.subtitle, image: b.image, href: b.ctaHref || "/products", tint: "#dce8f1", cta: b.ctaLabel, fit: "contain" })),
     ...SLIDES.map((s): Slide => ({ eyebrow: s.eyebrow, title: s.title, offer: startingPrice(s.priceOf ?? s.category), text: s.text, image: `/images/${s.image}.webp`, href: s.href ?? `/categories/${s.category}`, tint: s.tint, dark: s.dark })),
   ];
